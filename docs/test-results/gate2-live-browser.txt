@@ -1,0 +1,18 @@
+Live check, Thu Dec 24 2026 04:29:08 GMT+0530 (India Standard Time)
+PASS main site loads (HTTP 200)
+PASS Washington panel image loaded: {"src":"https://the-rest-of-it.pages.dev/img/washington.jpg","w":402,"h":1200}
+PASS Washington panel is visible
+PASS no request to the Paris desk on load
+consent card: Contact Paris desk (unofficial)? Site: https://rest-of-it-paris.pages.dev What will be asked: this desk's public museum record (get_piece). Nothing else is sent. Yes, ask this desk No, don't ask
+PASS our consent card names the Paris desk, its site and get_piece
+PASS no-AI label shown: No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.
+PASS nothing sent to Paris before Yes (0 requests)
+PASS Paris piece placed
+PASS read path: bridge [{"desk":"paris","path":"bridge"}]
+PASS bridge loaded from the live Paris desk
+picture: {"paris":{"piece_id":"paris","desk":"paris","quote":"Fragment supérieur de la face intérieure du volet gauche","claim_id":"pa-1","says":"This panel is the upper part of the inside of the left wing.","source":"https://collections.louvre.fr/en/ark:/53355/cl010062860","title":"La Nef des fous","image":"https://rest-of-it-paris.pages.dev/img/piece.jpg","show_image":true}}
+PASS placed from the Paris desk with quote: Fragment supérieur de la face intérieure du volet gauche
+PASS Paris image drawn in its slot
+Paris desk requests: GET https://rest-of-it-paris.pages.dev/bridge/action-bridge.html | GET https://rest-of-it-paris.pages.dev/bridge/action-bridge | GET https://rest-of-it-paris.pages.dev/runtime/action-bridge.js | GET https://rest-of-it-paris.pages.dev/runtime/action-transport.js | GET https://rest-of-it-paris.pages.dev/runtime/actions.js | GET https://rest-of-it-paris.pages.dev/runtime/form-actions.js | GET https://rest-of-it-paris.pages.dev/runtime/discovered-actions.js | GET https://rest-of-it-paris.pages.dev/runtime/web-crypto.js | GET https://rest-of-it-paris.pages.dev/runtime/trusted-types.js | GET https://rest-of-it-paris.pages.dev/bridge/agent-manifest.json | GET https://rest-of-it-paris.pages.dev/bridge/bridge-actions.js | GET https://rest-of-it-paris.pages.dev/piece.json | GET https://rest-of-it-paris.pages.dev/piece.json | GET https://rest-of-it-paris.pages.dev/img/piece.jpg | GET https://rest-of-it-paris.pages.dev/piece.json
+PASS zero console errors / failed requests: []
+RESULT: PASS

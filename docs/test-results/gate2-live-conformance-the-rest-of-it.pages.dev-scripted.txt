@@ -1,0 +1,19 @@
+Thu Dec 24 04:26:18 IST 2026
+Conformance check, published files: https://the-rest-of-it.pages.dev/
+Read: https://the-rest-of-it.pages.dev/agent-manifest.json (not requested, since its address is on the runner's computer or network)
+Read: https://the-rest-of-it.pages.dev/ (not requested, since its address is on the runner's computer or network)
+Read: https://the-rest-of-it.pages.dev/agents/agent-manifest.json (not requested, since its address is on the runner's computer or network)
+Read: https://the-rest-of-it.pages.dev/agentic/agent-manifest.json (not requested, since its address is on the runner's computer or network)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          The address of https://the-rest-of-it.pages.dev/agent-manifest.json is on the runner's own computer or network, so the check did not request it. A published site must be at a public address that visitors' browsers can reach (§3.2, §3.3). Tried: https://the-rest-of-it.pages.dev/agent-manifest.json (not requested, since its address is on the runner's computer or network).
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run, since the files fail.
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+exit 1

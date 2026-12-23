@@ -129,6 +129,10 @@ async function watchWithoutAI() {
     const claims = Array.isArray(got.piece?.claims) ? got.piece.claims : [];
     for (const claim of claims) {
       for (const pieceId of Array.isArray(claim.about) ? claim.about : []) {
+        // Only this desk's own piece is placed in Gate 2. Claims about other pieces
+        // (the lost middle, Washington, pieces whose desks come in Gate 3) are kept
+        // for the "Who says so?" panel, not placed and not shown as refusals.
+        if (pieceId !== got.piece?.piece?.id) continue;
         if (getPicture().placed[pieceId]) continue;
         const result = await placePiece({ piece_id: pieceId, desk: id, quote: claim.quote });
         // Refusals are shown by the onAttempt listener.
