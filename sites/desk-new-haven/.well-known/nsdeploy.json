@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_new_haven",
+      "front_man": "desk_new_haven_assistant",
+      "aliases": [
+        "desk_new_haven",
+        "desk_new_haven_assistant"
+      ],
+      "url": "desk_new_haven"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

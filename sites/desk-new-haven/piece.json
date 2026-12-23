@@ -1,0 +1,53 @@
+{
+  "desk": "new_haven",
+  "museum_page": "https://artgallery.yale.edu/collections/objects/43515",
+  "piece": {
+    "id": "new_haven",
+    "title": "An Allegory of Intemperance",
+    "museum_number": "1959.15.22",
+    "height_cm": 34.9,
+    "width_cm": 31.4,
+    "image": "./img/piece.jpg",
+    "show_image": true,
+    "image_credit": "Yale University Art Gallery",
+    "image_rights": "No Copyright - United States",
+    "image_source": "https://artgallery.yale.edu/collections/objects/43515"
+  },
+  "claims": [
+    {
+      "id": "nh-1",
+      "about": [
+        "new_haven",
+        "paris"
+      ],
+      "says": "With the Ship of Fools in Paris, this panel formed the left wing of a dismantled triptych.",
+      "quote": "it formed the left wing of a triptych (now dismantled)",
+      "language": "en",
+      "source": "https://artgallery.yale.edu/collections/objects/43515"
+    },
+    {
+      "id": "nh-2",
+      "about": [
+        "washington"
+      ],
+      "says": "Death and the Miser in Washington is the right wing of the triptych.",
+      "quote": "The right wing of the triptych, Death and the Miser",
+      "language": "en",
+      "source": "https://artgallery.yale.edu/collections/objects/43515"
+    },
+    {
+      "id": "nh-3",
+      "about": [
+        "middle"
+      ],
+      "says": "The central panel is missing and most likely represented the remaining sins.",
+      "quote": "The missing central panel most likely represented the remaining sins",
+      "language": "en",
+      "source": "https://artgallery.yale.edu/collections/objects/43515"
+    }
+  ],
+  "silent_about": [
+    "rotterdam"
+  ],
+  "checked_on": "2026-12-24"
+}

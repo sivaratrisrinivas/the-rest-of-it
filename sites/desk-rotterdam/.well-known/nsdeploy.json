@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_rotterdam",
+      "front_man": "desk_rotterdam_assistant",
+      "aliases": [
+        "desk_rotterdam",
+        "desk_rotterdam_assistant"
+      ],
+      "url": "desk_rotterdam"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

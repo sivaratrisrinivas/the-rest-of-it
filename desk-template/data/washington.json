@@ -1,0 +1,52 @@
+{
+  "desk": "washington",
+  "city": "Washington",
+  "network": "desk_washington",
+  "local": {
+    "origin": "http://127.0.0.1:8083"
+  },
+  "museum": "National Gallery of Art, Washington",
+  "museum_page": "https://www.nga.gov/artworks/41645-death-and-miser",
+  "piece": {
+    "id": "washington",
+    "title": "Death and the Miser",
+    "museum_number": "1952.5.33",
+    "height_cm": 93,
+    "width_cm": 31,
+    "image": "./img/piece.jpg",
+    "show_image": true,
+    "image_credit": "National Gallery of Art",
+    "image_rights": "Open Access / Public Domain",
+    "image_source": "https://www.nga.gov/artworks/41645-death-and-miser"
+  },
+  "claims": [
+    {
+      "id": "wa-1",
+      "about": [
+        "washington"
+      ],
+      "says": "The audio guide says the panel may have been part of an altarpiece.",
+      "quote": "It may have been part of an altarpiece",
+      "language": "en",
+      "source": "https://www.nga.gov/artworks/41645-death-and-miser"
+    },
+    {
+      "id": "wa-2",
+      "about": [
+        "washington"
+      ],
+      "says": "The audio guide says we are left with many unanswered questions.",
+      "quote": "we are left with many unanswered questions",
+      "language": "en",
+      "source": "https://www.nga.gov/artworks/41645-death-and-miser"
+    }
+  ],
+  "silent_about": [
+    "paris",
+    "new_haven",
+    "rotterdam"
+  ],
+  "note": "The description and audio guide do not name the Paris, New Haven, or Rotterdam panels; the page's reading list includes Anne Morganstern's 1984 Art Bulletin article.",
+  "checked_on": "2026-12-24",
+  "image_file": "assets/washington_piece.jpg"
+}

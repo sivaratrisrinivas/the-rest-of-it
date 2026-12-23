@@ -4,7 +4,7 @@
 // the starter kit's build_network.mjs.
 //
 //   node scripts/build.mjs                 same as --mode=local
-//   node scripts/build.mjs --mode=local    desks on http://127.0.0.1:8081 ...
+//   node scripts/build.mjs --mode=local    desks on http://127.0.0.1:8081..8084
 //   node scripts/build.mjs --mode=prod     desks on their live https addresses
 //
 // The last mode built is written to .build-mode (ignored by git).
@@ -16,11 +16,21 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STARTER = process.env.STARTER_DIR || "/workspace/hackathons/open-agentic-web/starter";
 const SKILL = path.join(STARTER, "skills/agentify-website");
-const DESKS = ["paris"]; // Gate 2: Paris desk only.
+const DESKS = ["paris", "new-haven", "washington", "rotterdam"];
 
 export const ORIGINS = {
-  local: { paris: "http://127.0.0.1:8081" },
-  prod: { paris: "https://rest-of-it-paris.pages.dev" },
+  local: {
+    paris: "http://127.0.0.1:8081",
+    new_haven: "http://127.0.0.1:8082",
+    washington: "http://127.0.0.1:8083",
+    rotterdam: "http://127.0.0.1:8084",
+  },
+  prod: {
+    paris: "https://rest-of-it-paris.pages.dev",
+    new_haven: "https://rest-of-it-new-haven.pages.dev",
+    washington: "https://rest-of-it-washington.pages.dev",
+    rotterdam: "https://rest-of-it-rotterdam.pages.dev",
+  },
 };
 
 const arg = process.argv.find((a) => a.startsWith("--mode"));
@@ -65,7 +75,7 @@ async function buildDesk(name) {
   await mkdir(path.join(out, "bridge"), { recursive: true });
   await cp(path.join(tpl, "bridge/bridge-actions.js"), path.join(out, "bridge/bridge-actions.js"));
   const piece = { ...data };
-  delete piece.image_file; delete piece.local; delete piece.network; delete piece.city; delete piece.museum; delete piece.museum_page;
+  delete piece.image_file; delete piece.local; delete piece.network; delete piece.city; delete piece.museum;
   await writeFile(path.join(out, "piece.json"), JSON.stringify(piece, null, 2) + "\n");
   await mkdir(path.join(out, "img"), { recursive: true });
   await cp(path.join(ROOT, data.image_file), path.join(out, "img/piece.jpg"));
@@ -78,10 +88,18 @@ async function buildMain() {
   const out = path.join(ROOT, "sites/main");
   const src = path.join(ROOT, "sites/main-src");
   await mkdir(out, { recursive: true });
-  const vars = { PARIS_ORIGIN: ORIGINS[mode].paris };
+  const o = ORIGINS[mode];
+  const vars = {
+    PARIS_ORIGIN: o.paris,
+    NEW_HAVEN_ORIGIN: o.new_haven,
+    WASHINGTON_ORIGIN: o.washington,
+    ROTTERDAM_ORIGIN: o.rotterdam,
+  };
   for (const f of ["index.html", "styles.css", "assistant.css", "app.js", "site.js", "site-actions.js", "picture.js", "config.js", "rest_of_it.hocon", "agent-manifest.json", "links.json", "favicon.svg"]) {
     await writeFile(path.join(out, f), fill(await readFile(path.join(src, f), "utf8"), vars));
   }
+  await mkdir(path.join(out, "img"), { recursive: true });
+  await cp(path.join(ROOT, "assets/washington_piece.jpg"), path.join(out, "img/washington.jpg"));
   await writeFile(path.join(out, "_headers"), MAIN_HEADERS);
   await copyRuntime(out);
   buildNetwork(out, "rest_of_it");
@@ -103,4 +121,4 @@ const DESK_HEADERS = PUBLIC_CORS + "/piece.json\n  Access-Control-Allow-Origin: 
 for (const d of DESKS) await buildDesk(d);
 await buildMain();
 await writeFile(path.join(ROOT, ".build-mode"), mode + "\n");
-console.log("Built (" + mode + "): " + DESKS.map((d) => "sites/desk-" + d).join(", ") + ", sites/main. Paris desk origin: " + ORIGINS[mode].paris);
+console.log("Built (" + mode + "): " + DESKS.map((d) => "sites/desk-" + d).join(", ") + ", sites/main.");

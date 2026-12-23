@@ -3,11 +3,19 @@
 const data = await fetch(new URL("./piece.json", import.meta.url)).then((r) => r.json());
 const $ = (id) => document.getElementById(id);
 
+const imgEl = $("piece-image");
 if (!data.piece.show_image) {
   const outline = document.createElement("div");
   outline.className = "outline";
-  outline.textContent = "Image switched off. See the piece on the museum's page.";
-  $("piece-image").replaceWith(outline);
+  outline.append("Image switched off. ");
+  const link = document.createElement("a");
+  link.href = data.museum_page || data.piece.image_source || "#";
+  link.rel = "noopener";
+  link.textContent = "See the piece on the museum's page";
+  outline.append(link, ".");
+  imgEl.replaceWith(outline);
+} else if (data.piece.id === "rotterdam") {
+  imgEl.classList.add("octagon-clip");
 }
 $("piece-credit").textContent = "Image: " + data.piece.image_credit + " (" + data.piece.image_rights + ")";
 

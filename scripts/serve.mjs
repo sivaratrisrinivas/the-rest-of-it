@@ -1,10 +1,6 @@
 #!/usr/bin/env node
-// Serve the sites locally, each on its own origin:
-//   main        http://localhost:8080
-//   desk-paris  http://127.0.0.1:8081
-// Sends Access-Control-Allow-Origin: * on the public agent files and piece.json.
-// Never sends X-Frame-Options or frame-ancestors, so bridge/ can load in a hidden frame.
-// Usage: node scripts/serve.mjs [--only main|desk-paris]
+// Local static server for the main site and all four desks, each on its own origin.
+// Adds CORS * on the public agent files and piece.json, and sets no X-Frame-Options.
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -14,12 +10,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SITES = [
   { name: "main", dir: "sites/main", host: "localhost", port: 8080 },
   { name: "desk-paris", dir: "sites/desk-paris", host: "127.0.0.1", port: 8081 },
+  { name: "desk-new-haven", dir: "sites/desk-new-haven", host: "127.0.0.1", port: 8082 },
+  { name: "desk-washington", dir: "sites/desk-washington", host: "127.0.0.1", port: 8083 },
+  { name: "desk-rotterdam", dir: "sites/desk-rotterdam", host: "127.0.0.1", port: 8084 },
 ];
 
 const TYPES = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png",
-  ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8", ".hocon": "text/plain; charset=utf-8", ".woff2": "font/woff2",
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 function isPublicAgentFile(p) {

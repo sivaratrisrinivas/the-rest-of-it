@@ -23,7 +23,10 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "{{PARIS_ORIGIN}}"
+    "{{PARIS_ORIGIN}}",
+    "{{NEW_HAVEN_ORIGIN}}",
+    "{{WASHINGTON_ORIGIN}}",
+    "{{ROTTERDAM_ORIGIN}}"
   ],
   "peer_policy": {
     "mode": "closed",

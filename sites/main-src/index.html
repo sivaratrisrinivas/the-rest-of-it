@@ -23,44 +23,110 @@
       <p id="no-ai-label" class="no-ai" hidden>No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.</p>
     </header>
 
-    <main class="layout">
-      <section class="picture" aria-labelledby="picture-heading">
+    <main class="page">
+      <section class="painting-section" aria-labelledby="picture-heading">
         <h2 id="picture-heading" class="visually-hidden">The painting</h2>
-        <div class="stage" id="stage">
-          <div class="slot slot-paris" data-slot="paris"><span class="slot-label">Paris · top of the left wing</span></div>
-          <div class="slot slot-new-haven" data-slot="new_haven"><span class="slot-label">New Haven · bottom of the left wing</span></div>
-          <div class="slot slot-middle" data-slot="middle"><span class="slot-label">The middle is lost.</span></div>
-          <div class="slot slot-washington placed" data-slot="washington">
-            <img id="img-washington" alt="Death and the Miser, National Gallery of Art, Washington">
-            <span class="slot-label">Washington · the other wing</span>
+        <div class="triptych-stage" id="stage">
+          <div class="wing-column left-wing-column">
+            <div class="left-wing-stack">
+              <div class="slot slot-paris" data-slot="paris">
+                <span class="slot-label" data-original="Paris · top of the left wing">Paris · top of the left wing</span>
+              </div>
+              <div class="saw-cut" aria-hidden="true"></div>
+              <div class="slot slot-new-haven" data-slot="new_haven">
+                <span class="slot-label" data-original="New Haven · bottom of the left wing">New Haven · bottom of the left wing</span>
+              </div>
+            </div>
+            <div class="panel-caption">
+              <p class="cap-city">Paris + New Haven</p>
+              <p class="cap-museum"><a href="https://collections.louvre.fr/en/ark:/53355/cl010062860" rel="noopener">Louvre</a> (top), <a href="https://artgallery.yale.edu/collections/objects/43515" rel="noopener">Yale</a> (bottom)</p>
+              <p class="cap-role">One wing, sawn in two</p>
+            </div>
           </div>
-          <div class="slot slot-rotterdam" data-slot="rotterdam"><span class="slot-label">Rotterdam · outside of the wings</span></div>
+
+          <div class="wing-column middle-column">
+            <div class="slot slot-middle" data-slot="middle">
+              <div class="middle-copy">
+                <span class="middle-q" aria-hidden="true">?</span>
+                <p class="middle-title">The middle is lost.</p>
+                <p class="middle-note">Width is a guess: twice one wing.</p>
+              </div>
+            </div>
+            <div class="panel-caption panel-caption-spacer" aria-hidden="true"></div>
+          </div>
+
+          <div class="wing-column right-wing-column">
+            <div class="slot slot-washington placed" data-slot="washington">
+              <img id="img-washington" alt="Death and the Miser, National Gallery of Art, Washington">
+            </div>
+            <div class="panel-caption">
+              <p class="cap-city">Washington</p>
+              <p class="cap-museum"><a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">National Gallery of Art</a></p>
+              <p class="cap-role">The other wing</p>
+            </div>
+          </div>
+
+          <div class="wing-column rotterdam-column">
+            <div class="rotterdam-frame">
+              <div class="slot slot-rotterdam" data-slot="rotterdam">
+                <svg class="octagon-outline" viewBox="0 0 100 100" aria-hidden="true">
+                  <polygon points="30,1.5 70,1.5 98.5,30 98.5,70 70,98.5 30,98.5 1.5,70 1.5,30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+                </svg>
+                <span class="slot-label" data-original="Rotterdam · outside of the wings">Rotterdam · outside of the wings</span>
+              </div>
+            </div>
+            <div class="panel-caption cap-center">
+              <p class="cap-city">Rotterdam</p>
+              <p class="cap-museum"><a href="https://www.boijmans.nl/en/collection/artworks/1556/the-pedlar" rel="noopener">Museum Boijmans Van Beuningen</a> · <a href="https://www.europeana.eu/en/item/2063630/NE_280_003" rel="noopener">Europeana</a></p>
+              <p class="cap-role">The outside of the wings, split off the back</p>
+            </div>
+          </div>
         </div>
+        <p class="credits">Hieronymus Bosch, about 1500. Panels to scale. Images: <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">National Gallery of Art</a>; <a href="https://artgallery.yale.edu/collections/objects/43515" rel="noopener">Yale University Art Gallery</a>; Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_011.jpg" rel="noopener">Louvre</a> and <a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_112.jpg" rel="noopener">Rotterdam</a> panels).</p>
         <p id="picture-status" role="status" aria-live="polite">Only the Washington panel is shown.</p>
         <ul id="refusals" class="refusals" aria-live="polite"></ul>
-        <section class="checks" aria-labelledby="checks-heading">
-          <h2 id="checks-heading">Checks</h2>
-          <ul id="checks-list"><li>The checks run once the pieces are placed.</li></ul>
-        </section>
       </section>
 
-      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask The Rest of It</h2>
-        <p>The guide asks the museum desks, and only after you agree on a card for each one.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing is sent to a desk before you agree.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
-            <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
-          </div>
-          <details class="assistant-settings">
-            <summary>⚙ AI model settings</summary>
-            <div data-ns-slot="settings"></div>
-          </details>
+      <div class="lower-grid">
+        <div class="evidence-column">
+          <section class="checks" aria-labelledby="checks-heading">
+            <h2 id="checks-heading">Checks</h2>
+            <ul id="checks-list"><li>The height and conflict checks run once Paris and New Haven are placed.</li></ul>
+          </section>
+
+          <section class="who-says-so" aria-labelledby="who-heading">
+            <h2 id="who-heading">Who says so?</h2>
+            <table class="who-table" id="who-says-so">
+              <thead>
+                <tr>
+                  <th scope="col">Piece</th>
+                  <th scope="col">Who links it to this painting?</th>
+                  <th scope="col">What its own museum says</th>
+                </tr>
+              </thead>
+              <tbody id="who-body"></tbody>
+            </table>
+          </section>
         </div>
-      </section>
+
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask The Rest of It</h2>
+          <p>The guide asks the museum desks, and only after you agree on a card for each one.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing is sent to a desk before you agree.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+        </section>
+      </div>
     </main>
 
     <dialog id="own-consent" class="own-consent" aria-labelledby="own-consent-title">

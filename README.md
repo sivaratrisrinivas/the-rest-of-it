@@ -10,6 +10,9 @@ The desks are unofficial. They are built from each museum's public record and ar
 
 - Main site: https://the-rest-of-it.pages.dev
 - Paris desk: https://rest-of-it-paris.pages.dev
+- New Haven desk: https://rest-of-it-new-haven.pages.dev
+- Washington desk: https://rest-of-it-washington.pages.dev
+- Rotterdam desk: https://rest-of-it-rotterdam.pages.dev
 
 No AI key? Use **Watch it without AI** on the main site.
 
@@ -22,7 +25,7 @@ node scripts/build.mjs --mode=local
 node scripts/serve.mjs
 ```
 
-Main site: http://localhost:8080, Paris desk: http://127.0.0.1:8081.
+Main site: http://localhost:8080; desks: http://127.0.0.1:8081 (Paris), :8082 (New Haven), :8083 (Washington), :8084 (Rotterdam).
 
 ## Docs
 

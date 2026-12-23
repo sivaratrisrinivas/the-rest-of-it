@@ -1,0 +1,14 @@
+PASS main site loads (HTTP 200)
+PASS zero requests to any desk on load
+PASS consent card shown for Paris desk (unofficial) (https://rest-of-it-paris.pages.dev) with 0 prior requests
+PASS consent card shown for New Haven desk (unofficial) (https://rest-of-it-new-haven.pages.dev) with 0 prior requests
+PASS consent card shown for Rotterdam desk (unofficial) (https://rest-of-it-rotterdam.pages.dev) with 0 prior requests
+PASS all 3 desks read over live HTTPS bridge: [{"desk":"paris","path":"bridge"},{"desk":"new_haven","path":"bridge"},{"desk":"rotterdam","path":"bridge"}]
+PASS height check: Height check: 58 + 34.9 = 92.9 cm. The other wing is 93 cm. They match.(Louvre, Yale, NGA)
+PASS conflict check: Conflict check: Paris says the Yale piece is 39 cm tall; Yale says 34.9 cm. We use the holding museum's measurement (34.9 cm).(Louvre, Yale)
+PASS exact Section 7 Who says so? table matched (5/5 rows)
+PASS all 4 painting images loaded: [{"slot":"paris","w":700,"h":1306},{"slot":"new_haven","w":913,"h":1000},{"slot":"washington","w":402,"h":1200},{"slot":"rotterdam","w":985,"h":1000}]
+PASS zero console errors and zero failed requests
+PASS saved screenshot docs/test-results/gate3-live-full.png
+PASS saying No to Paris sent 0 requests to Paris and marked Paris 'Not asked'
+RESULT: PASS

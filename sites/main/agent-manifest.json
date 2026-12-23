@@ -23,7 +23,10 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://rest-of-it-paris.pages.dev"
+    "https://rest-of-it-paris.pages.dev",
+    "https://rest-of-it-new-haven.pages.dev",
+    "https://rest-of-it-washington.pages.dev",
+    "https://rest-of-it-rotterdam.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

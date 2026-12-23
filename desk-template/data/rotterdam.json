@@ -1,0 +1,51 @@
+{
+  "desk": "rotterdam",
+  "city": "Rotterdam",
+  "network": "desk_rotterdam",
+  "local": {
+    "origin": "http://127.0.0.1:8084"
+  },
+  "museum": "Museum Boijmans Van Beuningen, Rotterdam",
+  "museum_page": "https://www.boijmans.nl/en/collection/artworks/1556/the-pedlar",
+  "piece": {
+    "id": "rotterdam",
+    "title": "The Pedlar",
+    "museum_number": "1079 (OK)",
+    "height_cm": 71,
+    "width_cm": 70.6,
+    "image": "./img/piece.jpg",
+    "show_image": true,
+    "image_credit": "Wikimedia Commons, File:Jheronimus Bosch 112.jpg",
+    "image_rights": "Public domain",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_112.jpg"
+  },
+  "claims": [
+    {
+      "id": "ro-1",
+      "about": [
+        "rotterdam"
+      ],
+      "says": "Europeana says the painting originally covered the exterior of the wings of a triptych.",
+      "quote": "covered the exterior of the wings of a triptych",
+      "language": "en",
+      "source": "https://www.europeana.eu/en/item/2063630/NE_280_003"
+    },
+    {
+      "id": "ro-2",
+      "about": [
+        "rotterdam"
+      ],
+      "says": "Europeana says it was sawn into an octagon in the 19th century.",
+      "quote": "sawn into an octagon in the 19th century",
+      "language": "en",
+      "source": "https://www.europeana.eu/en/item/2063630/NE_280_003"
+    }
+  ],
+  "silent_about": [
+    "paris",
+    "new_haven",
+    "washington"
+  ],
+  "checked_on": "2026-12-24",
+  "image_file": "assets/rotterdam_piece.jpg"
+}

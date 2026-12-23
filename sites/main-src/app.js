@@ -15,10 +15,11 @@ function showRefusal(reason) {
 function draw(picture) {
   for (const slot of document.querySelectorAll(".slot")) {
     const id = slot.dataset.slot;
-    if (id === "washington") continue;
+    if (id === "washington" || id === "middle") continue;
     const placed = picture.placed[id];
     slot.classList.toggle("placed", !!placed);
-    slot.querySelectorAll("img, .placed-note").forEach((n) => n.remove());
+    slot.classList.toggle("outline-fallback", !!(placed && (!placed.image || !placed.show_image)));
+    slot.querySelectorAll("img, .placed-fallback").forEach((n) => n.remove());
     if (!placed) continue;
     if (placed.image && placed.show_image) {
       const img = document.createElement("img");
@@ -26,10 +27,15 @@ function draw(picture) {
       img.alt = (placed.title || id) + ", placed from the " + placed.desk + " desk";
       slot.prepend(img);
     } else {
-      const note = document.createElement("span");
-      note.className = "placed-note";
-      note.textContent = placed.says || id;
-      slot.prepend(note);
+      const box = document.createElement("div");
+      box.className = "placed-fallback";
+      box.append((placed.title || id) + " · ");
+      const link = document.createElement("a");
+      link.href = placed.museum_page || placed.source || "#";
+      link.rel = "noopener";
+      link.textContent = "See on museum site";
+      box.append(link);
+      slot.prepend(box);
     }
   }
   const names = Object.keys(picture.placed);
@@ -37,17 +43,98 @@ function draw(picture) {
 }
 onChange(draw);
 // Show every refusal, including ones caused by the assistant's place_piece calls.
-onAttempt((result) => { if (!result.ok) showRefusal(result.reason); });
+onAttempt((result) => {
+  if (!result.ok) showRefusal(result.reason);
+  else showChecks();
+});
 
-async function showChecks() {
+function appendSources(parent, sources) {
+  if (!Array.isArray(sources) || !sources.length) return;
+  const span = document.createElement("span");
+  span.className = "check-sources";
+  span.append("(");
+  sources.forEach((s, i) => {
+    if (i > 0) span.append(", ");
+    const a = document.createElement("a");
+    a.href = s.url;
+    a.rel = "noopener";
+    a.textContent = s.label;
+    span.append(a);
+  });
+  span.append(")");
+  parent.append(span);
+}
+
+function renderWhoSaysSo(rows) {
+  const tbody = $("who-body");
+  tbody.replaceChildren();
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    tr.dataset.piece = row.piece_id;
+
+    const tdPiece = document.createElement("td");
+    tdPiece.textContent = row.piece;
+
+    const tdWho = document.createElement("td");
+    if (Array.isArray(row.who_parts) && row.who_parts.length) {
+      row.who_parts.forEach((part, i) => {
+        if (i > 0) tdWho.append(", ");
+        if (part.source) {
+          const a = document.createElement("a");
+          a.href = part.source;
+          a.rel = "noopener";
+          a.textContent = part.text;
+          tdWho.append(a);
+        } else {
+          tdWho.append(part.text);
+        }
+      });
+    } else {
+      tdWho.textContent = row.who_links;
+    }
+
+    const tdOwn = document.createElement("td");
+    if (row.own?.source) {
+      const a = document.createElement("a");
+      a.href = row.own.source;
+      a.rel = "noopener";
+      a.textContent = row.own.text;
+      tdOwn.append(a);
+    } else {
+      tdOwn.textContent = row.own?.text || "";
+    }
+
+    tr.append(tdPiece, tdWho, tdOwn);
+    tbody.append(tr);
+  }
+}
+
+export async function showChecks() {
   const result = await runChecks();
   const list = $("checks-list");
   list.replaceChildren();
-  const li = document.createElement("li");
-  li.textContent = result.placed.length
-    ? "Placed pieces: " + result.placed.join(", ") + ". The height and conflict checks need the New Haven and Washington desks (Gate 3)."
-    : "The checks run once the pieces are placed.";
-  list.append(li);
+  if (result.height_check) {
+    const li = document.createElement("li");
+    li.dataset.check = "height";
+    li.append(document.createTextNode("Height check: " + result.height_check.text));
+    appendSources(li, result.height_check.sources);
+    list.append(li);
+  }
+  if (result.conflict_check) {
+    const li = document.createElement("li");
+    li.dataset.check = "conflict";
+    li.append(document.createTextNode("Conflict check: " + result.conflict_check.text));
+    appendSources(li, result.conflict_check.sources);
+    list.append(li);
+  }
+  if (!result.height_check && !result.conflict_check) {
+    const li = document.createElement("li");
+    li.textContent = result.placed.length
+      ? "Placed pieces: " + result.placed.join(", ") + ". Allow both Paris and New Haven to run the height and conflict checks."
+      : "The height and conflict checks run once Paris and New Haven are placed.";
+    list.append(li);
+  }
+  if (Array.isArray(result.who_says_so)) renderWhoSaysSo(result.who_says_so);
 }
 
 // Our own consent card for the no-AI mode.
@@ -99,13 +186,14 @@ export const noAiLog = [];
 async function watchWithoutAI() {
   $("no-ai-label").hidden = false;
   document.body.dataset.mode = "no-ai";
+  noAiLog.length = 0;
   for (const id of ASK_ORDER) {
     const desk = { id, ...desks()[id] };
     const yes = await askOwnConsent(desk);
     if (!yes) {
       recordConsent(desk.origin, "decline");
-      const slot = document.querySelector('.slot[data-slot="' + id + '"] .slot-label');
-      if (slot) slot.textContent = "Not asked";
+      const label = document.querySelector('.slot[data-slot="' + id + '"] .slot-label');
+      if (label) label.textContent = "Not asked";
       status("You chose not to ask the " + desk.label + ".");
       continue;
     }
@@ -117,7 +205,7 @@ async function watchWithoutAI() {
       try {
         got = await readDeskDirect(desk);
         got.bridgeError = String(error.message || error);
-      } catch (e2) {
+      } catch {
         status("The " + desk.label + " could not be reached.");
         noAiLog.push({ desk: id, path: "failed" });
         continue;
@@ -125,17 +213,12 @@ async function watchWithoutAI() {
     }
     noAiLog.push({ desk: id, path: got.path, bridgeError: got.bridgeError });
     document.body.dataset.noAiPath = got.path;
-    // Code picks the claims. Each placement goes through the same place_piece checks.
     const claims = Array.isArray(got.piece?.claims) ? got.piece.claims : [];
     for (const claim of claims) {
       for (const pieceId of Array.isArray(claim.about) ? claim.about : []) {
-        // Only this desk's own piece is placed in Gate 2. Claims about other pieces
-        // (the lost middle, Washington, pieces whose desks come in Gate 3) are kept
-        // for the "Who says so?" panel, not placed and not shown as refusals.
         if (pieceId !== got.piece?.piece?.id) continue;
         if (getPicture().placed[pieceId]) continue;
-        const result = await placePiece({ piece_id: pieceId, desk: id, quote: claim.quote });
-        // Refusals are shown by the onAttempt listener.
+        await placePiece({ piece_id: pieceId, desk: id, quote: claim.quote });
       }
     }
   }
@@ -159,11 +242,17 @@ $("watch-no-ai").addEventListener("click", () => { $("refusals").replaceChildren
 $("ask-desks").addEventListener("click", askWithAI);
 $("start-again").addEventListener("click", () => {
   startAgain();
+  noAiLog.length = 0;
   $("refusals").replaceChildren();
   $("no-ai-label").hidden = true;
   delete document.body.dataset.mode;
-  for (const slot of document.querySelectorAll(".slot-label")) slot.dataset.original ??= slot.textContent;
+  for (const label of document.querySelectorAll(".slot-label")) {
+    if (label.dataset.original) label.textContent = label.dataset.original;
+  }
+  showChecks();
 });
 
+showChecks();
+
 // For tests and debugging: the same checks, callable from the page.
-window.restOfIt = { placePiece, getPicture, startAgain, recordConsent, noAiLog };
+window.restOfIt = { placePiece, getPicture, runChecks, startAgain, recordConsent, noAiLog };

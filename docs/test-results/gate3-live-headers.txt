@@ -1,0 +1,50 @@
+Thu Dec 24 04:39:01 IST 2026
+== https://the-rest-of-it.pages.dev/  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/agent-manifest.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/rest_of_it.network.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/links.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/agent-mcp.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/.well-known/nsdeploy.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/.well-known/nsdeploy-agent.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://the-rest-of-it.pages.dev/bridge/action-bridge.html  HTTP 308 | ACAO: * | XFO: none | CSP: none -> /bridge/action-bridge
+== https://the-rest-of-it.pages.dev/bridge/action-bridge  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/agent-manifest.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/desk_paris.network.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/links.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/agent-mcp.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/.well-known/nsdeploy.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/.well-known/nsdeploy-agent.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/bridge/action-bridge.html  HTTP 308 | ACAO: * | XFO: none | CSP: none -> /bridge/action-bridge
+== https://rest-of-it-paris.pages.dev/bridge/action-bridge  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-paris.pages.dev/piece.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/agent-manifest.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/desk_new_haven.network.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/links.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/agent-mcp.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/.well-known/nsdeploy.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/.well-known/nsdeploy-agent.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/bridge/action-bridge.html  HTTP 308 | ACAO: * | XFO: none | CSP: none -> /bridge/action-bridge
+== https://rest-of-it-new-haven.pages.dev/bridge/action-bridge  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-new-haven.pages.dev/piece.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/agent-manifest.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/desk_washington.network.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/links.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/agent-mcp.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/.well-known/nsdeploy.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/.well-known/nsdeploy-agent.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/bridge/action-bridge.html  HTTP 308 | ACAO: * | XFO: none | CSP: none -> /bridge/action-bridge
+== https://rest-of-it-washington.pages.dev/bridge/action-bridge  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-washington.pages.dev/piece.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/agent-manifest.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/desk_rotterdam.network.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/links.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/agent-mcp.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/.well-known/nsdeploy.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/.well-known/nsdeploy-agent.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/bridge/action-bridge.html  HTTP 308 | ACAO: * | XFO: none | CSP: none -> /bridge/action-bridge
+== https://rest-of-it-rotterdam.pages.dev/bridge/action-bridge  HTTP 200 | ACAO: * | XFO: none | CSP: none
+== https://rest-of-it-rotterdam.pages.dev/piece.json  HTTP 200 | ACAO: * | XFO: none | CSP: none
