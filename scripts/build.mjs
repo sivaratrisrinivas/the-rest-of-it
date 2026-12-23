@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Build all sites: copy the unchanged runtime, build each desk from desk-template/ and
-// its data file, fill the main site from sites/main-src/, then build every network with
-// the starter kit's build_network.mjs.
+// Build all sites: copy the unchanged runtime and self-hosted fonts, build each desk from
+// desk-template/ and its data file, fill the main site from sites/main-src/, then build
+// every network with the starter kit's build_network.mjs.
 //
 //   node scripts/build.mjs                 same as --mode=local
 //   node scripts/build.mjs --mode=local    desks on http://127.0.0.1:8081..8084
@@ -48,11 +48,79 @@ async function copyRuntime(siteDir) {
   await cp(path.join(SKILL, "runtime"), dest, { recursive: true });
 }
 
+async function copyFonts(siteDir) {
+  const dest = path.join(siteDir, "fonts");
+  await rm(dest, { recursive: true, force: true });
+  await cp(path.join(ROOT, "assets/fonts"), dest, { recursive: true });
+}
+
 function buildNetwork(siteDir, network) {
   const r = spawnSync("node", [path.join(SKILL, "scripts/build_network.mjs"), path.join(siteDir, network + ".hocon"), "--manifest", path.join(siteDir, "agent-manifest.json")], { encoding: "utf8" });
   process.stdout.write(r.stdout + r.stderr);
   if (r.status !== 0) throw new Error("build_network failed for " + siteDir);
 }
+
+// Cloudflare Pages _headers rules.
+// - Strict CSP on pages; starter runtime injects <style> and inline dialog styles, so
+//   style-src allows 'unsafe-inline', while script-src is strictly 'self'.
+// - /runtime/sandbox-worker.js detaches the page CSP (! Content-Security-Policy) and
+//   serves the exact worker isolation policy required by the starter kit.
+// - NEVER send X-Frame-Options or frame-ancestors on /bridge/* so cross-origin framing works.
+const LLM_PROVIDERS = "https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.groq.com";
+const PROD_DESK_ORIGINS = Object.values(ORIGINS.prod).join(" ");
+
+const PUBLIC_CORS = [
+  "/agent-manifest.json",
+  "/*.network.json",
+  "/links.json",
+  "/agent-mcp.json",
+  "/.well-known/*",
+].map((p) => p + "\n  Access-Control-Allow-Origin: *\n").join("");
+
+const WORKER_RULE =
+  "/runtime/sandbox-worker.js\n" +
+  "  ! Content-Security-Policy\n" +
+  "  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n";
+
+const MAIN_CSP =
+  "default-src 'self'; " +
+  "script-src 'self'; " +
+  "style-src 'self' 'unsafe-inline'; " +
+  "font-src 'self'; " +
+  "img-src 'self' " + PROD_DESK_ORIGINS + "; " +
+  "connect-src 'self' " + LLM_PROVIDERS + " " + PROD_DESK_ORIGINS + "; " +
+  "frame-src " + PROD_DESK_ORIGINS + "; " +
+  "worker-src 'self' blob:; " +
+  "object-src 'none'; " +
+  "base-uri 'self'";
+
+const DESK_CSP =
+  "default-src 'self'; " +
+  "script-src 'self'; " +
+  "style-src 'self' 'unsafe-inline'; " +
+  "font-src 'self'; " +
+  "img-src 'self'; " +
+  "connect-src 'self' " + LLM_PROVIDERS + "; " +
+  "worker-src 'self' blob:; " +
+  "object-src 'none'; " +
+  "base-uri 'self'";
+
+const MAIN_HEADERS =
+  "/*\n" +
+  "  X-Content-Type-Options: nosniff\n" +
+  "  Referrer-Policy: no-referrer\n" +
+  "  Content-Security-Policy: " + MAIN_CSP + "\n" +
+  WORKER_RULE +
+  PUBLIC_CORS;
+
+const DESK_HEADERS =
+  "/*\n" +
+  "  X-Content-Type-Options: nosniff\n" +
+  "  Referrer-Policy: no-referrer\n" +
+  "  Content-Security-Policy: " + DESK_CSP + "\n" +
+  WORKER_RULE +
+  PUBLIC_CORS +
+  "/piece.json\n  Access-Control-Allow-Origin: *\n";
 
 async function buildDesk(name) {
   const data = JSON.parse(await readFile(path.join(ROOT, "desk-template/data", name + ".json"), "utf8"));
@@ -80,6 +148,7 @@ async function buildDesk(name) {
   await mkdir(path.join(out, "img"), { recursive: true });
   await cp(path.join(ROOT, data.image_file), path.join(out, "img/piece.jpg"));
   await writeFile(path.join(out, "_headers"), DESK_HEADERS);
+  await copyFonts(out);
   await copyRuntime(out);
   buildNetwork(out, data.network);
 }
@@ -101,22 +170,10 @@ async function buildMain() {
   await mkdir(path.join(out, "img"), { recursive: true });
   await cp(path.join(ROOT, "assets/washington_piece.jpg"), path.join(out, "img/washington.jpg"));
   await writeFile(path.join(out, "_headers"), MAIN_HEADERS);
+  await copyFonts(out);
   await copyRuntime(out);
   buildNetwork(out, "rest_of_it");
 }
-
-// Cloudflare Pages header rules. Public agent files (and the desk's piece.json) can be
-// read by other sites. Nothing here sets X-Frame-Options or frame-ancestors, so
-// /bridge/action-bridge.html can load in a hidden frame on another site.
-const PUBLIC_CORS = [
-  "/agent-manifest.json",
-  "/*.network.json",
-  "/links.json",
-  "/agent-mcp.json",
-  "/.well-known/*",
-].map((p) => p + "\n  Access-Control-Allow-Origin: *\n").join("");
-const MAIN_HEADERS = PUBLIC_CORS;
-const DESK_HEADERS = PUBLIC_CORS + "/piece.json\n  Access-Control-Allow-Origin: *\n";
 
 for (const d of DESKS) await buildDesk(d);
 await buildMain();

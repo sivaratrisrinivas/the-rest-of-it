@@ -6,21 +6,43 @@ import { getPicture, placePiece, runChecks, startAgain, recordConsent, onChange,
 const $ = (id) => document.getElementById(id);
 const status = (text) => { $("picture-status").textContent = text; };
 
+function setLoading(text) {
+  const el = $("loading-note");
+  if (!text) {
+    el.hidden = true;
+    el.textContent = "";
+  } else {
+    el.textContent = text;
+    el.hidden = false;
+  }
+}
+
 function showRefusal(reason) {
   const li = document.createElement("li");
   li.textContent = reason;
   $("refusals").append(li);
 }
 
+const animatedSlots = new Set();
+
 function draw(picture) {
   for (const slot of document.querySelectorAll(".slot")) {
     const id = slot.dataset.slot;
     if (id === "washington" || id === "middle") continue;
     const placed = picture.placed[id];
+    const wasPlaced = slot.classList.contains("placed");
     slot.classList.toggle("placed", !!placed);
     slot.classList.toggle("outline-fallback", !!(placed && (!placed.image || !placed.show_image)));
     slot.querySelectorAll("img, .placed-fallback").forEach((n) => n.remove());
-    if (!placed) continue;
+    if (!placed) {
+      slot.classList.remove("just-placed");
+      animatedSlots.delete(id);
+      continue;
+    }
+    if (!wasPlaced && !animatedSlots.has(id)) {
+      slot.classList.add("just-placed");
+      animatedSlots.add(id);
+    }
     if (placed.image && placed.show_image) {
       const img = document.createElement("img");
       img.src = placed.image;
@@ -72,8 +94,9 @@ function renderWhoSaysSo(rows) {
     const tr = document.createElement("tr");
     tr.dataset.piece = row.piece_id;
 
-    const tdPiece = document.createElement("td");
-    tdPiece.textContent = row.piece;
+    const thPiece = document.createElement("th");
+    thPiece.scope = "row";
+    thPiece.textContent = row.piece;
 
     const tdWho = document.createElement("td");
     if (Array.isArray(row.who_parts) && row.who_parts.length) {
@@ -104,7 +127,7 @@ function renderWhoSaysSo(rows) {
       tdOwn.textContent = row.own?.text || "";
     }
 
-    tr.append(tdPiece, tdWho, tdOwn);
+    tr.append(thPiece, tdWho, tdOwn);
     tbody.append(tr);
   }
 }
@@ -148,7 +171,7 @@ function askOwnConsent(desk) {
       $("own-consent-yes").removeEventListener("click", onYes);
       $("own-consent-no").removeEventListener("click", onNo);
       dialog.removeEventListener("cancel", onNo);
-      dialog.close();
+      if (dialog.open) dialog.close();
       resolve(yes);
     };
     const onYes = () => done(true);
@@ -182,47 +205,66 @@ async function readDeskDirect(desk) {
 }
 
 export const noAiLog = [];
+let runningNoAi = false;
 
 async function watchWithoutAI() {
+  if (runningNoAi) return;
+  runningNoAi = true;
+  const trigger = document.activeElement;
+  $("watch-no-ai").disabled = true;
   $("no-ai-label").hidden = false;
   document.body.dataset.mode = "no-ai";
   noAiLog.length = 0;
-  for (const id of ASK_ORDER) {
-    const desk = { id, ...desks()[id] };
-    const yes = await askOwnConsent(desk);
-    if (!yes) {
-      recordConsent(desk.origin, "decline");
-      const label = document.querySelector('.slot[data-slot="' + id + '"] .slot-label');
-      if (label) label.textContent = "Not asked";
-      status("You chose not to ask the " + desk.label + ".");
-      continue;
-    }
-    recordConsent(desk.origin, "allow");
-    let got;
-    try {
-      got = await readDeskThroughBridge(desk);
-    } catch (error) {
-      try {
-        got = await readDeskDirect(desk);
-        got.bridgeError = String(error.message || error);
-      } catch {
-        status("The " + desk.label + " could not be reached.");
-        noAiLog.push({ desk: id, path: "failed" });
+  try {
+    for (const id of ASK_ORDER) {
+      const desk = { id, ...desks()[id] };
+      const yes = await askOwnConsent(desk);
+      if (!yes) {
+        recordConsent(desk.origin, "decline");
+        const label = document.querySelector('.slot[data-slot="' + id + '"] .slot-label');
+        if (label) label.textContent = "Not asked";
+        status("You chose not to ask the " + desk.label + ".");
         continue;
       }
-    }
-    noAiLog.push({ desk: id, path: got.path, bridgeError: got.bridgeError });
-    document.body.dataset.noAiPath = got.path;
-    const claims = Array.isArray(got.piece?.claims) ? got.piece.claims : [];
-    for (const claim of claims) {
-      for (const pieceId of Array.isArray(claim.about) ? claim.about : []) {
-        if (pieceId !== got.piece?.piece?.id) continue;
-        if (getPicture().placed[pieceId]) continue;
-        await placePiece({ piece_id: pieceId, desk: id, quote: claim.quote });
+      recordConsent(desk.origin, "allow");
+      setLoading("Asking " + desk.label + "…");
+      let got;
+      try {
+        got = await readDeskThroughBridge(desk);
+      } catch (error) {
+        try {
+          got = await readDeskDirect(desk);
+          got.bridgeError = String(error.message || error);
+        } catch {
+          const msg = "Could not reach the " + desk.label + ". The other desks can still answer.";
+          status(msg);
+          showRefusal(msg);
+          const label = document.querySelector('.slot[data-slot="' + id + '"] .slot-label');
+          if (label) label.textContent = "Could not reach desk";
+          noAiLog.push({ desk: id, path: "failed" });
+          continue;
+        }
+      } finally {
+        setLoading("");
+      }
+      noAiLog.push({ desk: id, path: got.path, bridgeError: got.bridgeError });
+      document.body.dataset.noAiPath = got.path;
+      const claims = Array.isArray(got.piece?.claims) ? got.piece.claims : [];
+      for (const claim of claims) {
+        for (const pieceId of Array.isArray(claim.about) ? claim.about : []) {
+          if (pieceId !== got.piece?.piece?.id) continue;
+          if (getPicture().placed[pieceId]) continue;
+          await placePiece({ piece_id: pieceId, desk: id, quote: claim.quote });
+        }
       }
     }
+    await showChecks();
+  } finally {
+    setLoading("");
+    runningNoAi = false;
+    $("watch-no-ai").disabled = false;
+    if (trigger && typeof trigger.focus === "function" && document.contains(trigger)) trigger.focus();
   }
-  await showChecks();
 }
 
 function askWithAI() {
@@ -243,6 +285,7 @@ $("ask-desks").addEventListener("click", askWithAI);
 $("start-again").addEventListener("click", () => {
   startAgain();
   noAiLog.length = 0;
+  setLoading("");
   $("refusals").replaceChildren();
   $("no-ai-label").hidden = true;
   delete document.body.dataset.mode;

@@ -1,0 +1,4 @@
+PASS desktop (1360x960): full painting, 5/5 Section 7 table, 6 self-hosted woff2 fonts, 0 third-party requests, 0 CSP/console errors
+PASS mobile (390x844): zero horizontal overflow (390 <= 390), full painting placed, 0 console/CSP errors
+PASS keyboard-only live consent flow: Escape declined Paris, Tab+Enter allowed New Haven & Rotterdam
+RESULT: PASS

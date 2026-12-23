@@ -11,6 +11,7 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="top">
       <p class="eyebrow">The Rest of It</p>
       <h1>This panel is missing the rest of its painting.</h1>
@@ -21,9 +22,10 @@
         <button type="button" id="start-again" class="link-button">Start again</button>
       </div>
       <p id="no-ai-label" class="no-ai" hidden>No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.</p>
+      <p id="loading-note" class="loading-note" role="status" aria-live="polite" hidden></p>
     </header>
 
-    <main class="page">
+    <main id="main-content" class="page">
       <section class="painting-section" aria-labelledby="picture-heading">
         <h2 id="picture-heading" class="visually-hidden">The painting</h2>
         <div class="triptych-stage" id="stage">
@@ -113,7 +115,7 @@
           <h2 id="assistant-heading">Ask The Rest of It</h2>
           <p>The guide asks the museum desks, and only after you agree on a card for each one.</p>
           <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing is sent to a desk before you agree.</p>
-          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
             <div class="assistant-panels">
@@ -121,7 +123,7 @@
               <div data-ns-slot="agents"></div>
             </div>
             <details class="assistant-settings">
-              <summary>⚙ AI model settings</summary>
+              <summary>AI model settings</summary>
               <div data-ns-slot="settings"></div>
             </details>
           </div>

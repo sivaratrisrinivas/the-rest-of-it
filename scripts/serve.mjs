@@ -25,6 +25,7 @@ const TYPES = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
 
@@ -45,7 +46,12 @@ export function serveSite(site) {
       const st = await stat(file);
       if (!st.isFile()) throw new Error("not a file");
       const body = await readFile(file);
-      const headers = { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" };
+      const headers = {
+        "Content-Type": TYPES[path.extname(file)] || "application/octet-stream",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+      };
       if (isPublicAgentFile(urlPath)) headers["Access-Control-Allow-Origin"] = "*";
       if (urlPath === "/runtime/sandbox-worker.js") headers["Content-Security-Policy"] = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
       res.writeHead(200, headers).end(req.method === "HEAD" ? undefined : body);

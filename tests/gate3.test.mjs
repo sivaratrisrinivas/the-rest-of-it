@@ -83,7 +83,7 @@ test("1. Watch it without AI + 3 Yes clicks completes the painting, both checks,
   const conflictText = await page.textContent('li[data-check="conflict"]');
   assert.ok(conflictText.includes("39 cm") && conflictText.includes("34.9 cm"), "conflict check: " + conflictText);
 
-  const rows = await page.$$eval("#who-body tr", (trs) => trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent.trim())));
+  const rows = await page.$$eval("#who-body tr", (trs) => trs.map((tr) => [...tr.querySelectorAll("th, td")].map((td) => td.textContent.trim())));
   assert.deepEqual(rows, EXPECTED_WHO);
 
   const imgs = await page.$$eval(".slot img", (els) => els.map((img) => ({ slot: img.closest(".slot").dataset.slot, ok: img.complete && img.naturalWidth > 0 })));

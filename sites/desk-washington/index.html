@@ -11,13 +11,14 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <p class="disclaimer" role="note">Unofficial. Built from the museum's public record. Not run by the museum.</p>
     <header class="desk-header">
       <p class="eyebrow">The Rest of It · Washington desk</p>
       <h1 id="piece-title">Death and the Miser</h1>
       <p class="meta">National Gallery of Art, Washington · 1952.5.33</p>
     </header>
-    <main class="desk-layout">
+    <main id="main-content" class="desk-layout">
       <section class="piece" aria-labelledby="piece-title">
         <figure id="piece-figure">
           <img id="piece-image" src="img/piece.jpg" alt="Death and the Miser, National Gallery of Art, Washington">
@@ -33,7 +34,7 @@
         <h2 id="assistant-heading">Ask the Washington desk</h2>
         <p>This desk answers only from the museum's public record of this piece. If the record does not mention something, it says so.</p>
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -41,7 +42,7 @@
             <div data-ns-slot="agents"></div>
           </div>
           <details class="assistant-settings">
-            <summary>⚙ AI model settings</summary>
+            <summary>AI model settings</summary>
             <div data-ns-slot="settings"></div>
           </details>
         </div>
