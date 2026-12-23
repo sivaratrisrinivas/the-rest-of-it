@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_paris",
+      "front_man": "desk_paris_assistant",
+      "aliases": [
+        "desk_paris",
+        "desk_paris_assistant"
+      ],
+      "url": "desk_paris"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

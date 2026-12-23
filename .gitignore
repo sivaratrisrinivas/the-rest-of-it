@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+.dev.vars
+
+# tooling
+node_modules/
+.wrangler/
+.wrangler-cache/
+.build-mode
+
+# temp
+*.log
+*.tmp
+.DS_Store

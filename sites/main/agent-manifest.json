@@ -1,0 +1,79 @@
+{
+  "brand": "The Rest of It",
+  "networks": [
+    {
+      "name": "rest_of_it",
+      "front_man": "guide",
+      "hocon": "./rest_of_it.network.json",
+      "description": "Ask the museum desks what they say about the rest of this dismantled Bosch triptych.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Ask the other museums about this painting.",
+        "What does the Paris desk say about the Yale piece?",
+        "What was in the middle?",
+        "Who painted the Mona Lisa?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://rest-of-it-paris.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the desk sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rest_of_it",
+    "front_man": "guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8f3a24"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rest_of_it",
+        "front_man": "guide",
+        "aliases": [
+          "rest_of_it",
+          "guide"
+        ],
+        "url": "rest_of_it"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_picture",
+      "place_piece",
+      "run_checks"
+    ]
+  }
+}

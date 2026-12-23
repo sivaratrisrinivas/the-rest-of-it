@@ -1,0 +1,80 @@
+{
+  "desk": "paris",
+  "piece": {
+    "id": "paris",
+    "title": "La Nef des fous",
+    "museum_number": "RF 2218",
+    "height_cm": 58,
+    "width_cm": 33,
+    "image": "./img/piece.jpg",
+    "show_image": true,
+    "image_credit": "Wikimedia Commons, File:Jheronimus Bosch 011.jpg",
+    "image_rights": "Public domain",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_011.jpg"
+  },
+  "claims": [
+    {
+      "id": "pa-1",
+      "about": [
+        "paris"
+      ],
+      "says": "This panel is the upper part of the inside of the left wing.",
+      "quote": "Fragment supérieur de la face intérieure du volet gauche",
+      "language": "fr",
+      "source": "https://collections.louvre.fr/en/ark:/53355/cl010062860"
+    },
+    {
+      "id": "pa-2",
+      "about": [
+        "new_haven",
+        "paris"
+      ],
+      "says": "The Yale fragment is the lower part of the wing and joins the Louvre panel exactly.",
+      "quote": "Le fragment de Yale, partie inférieure du volet, se raccorde exactement",
+      "language": "fr",
+      "source": "https://collections.louvre.fr/en/ark:/53355/cl010062860"
+    },
+    {
+      "id": "pa-3",
+      "about": [
+        "washington"
+      ],
+      "says": "The right wing is Death and the Miser in Washington.",
+      "quote": "le volet droit (également dédoublé) est la Mort de l’avare (Washington)",
+      "language": "fr",
+      "source": "https://collections.louvre.fr/en/ark:/53355/cl010062860"
+    },
+    {
+      "id": "pa-4",
+      "about": [
+        "rotterdam"
+      ],
+      "says": "The outsides of the wings show The Pedlar in Rotterdam.",
+      "quote": "Sur les faces extérieures desdits volets",
+      "language": "fr",
+      "source": "https://collections.louvre.fr/en/ark:/53355/cl010062860"
+    },
+    {
+      "id": "pa-5",
+      "about": [
+        "middle"
+      ],
+      "says": "The centre of the triptych is lost.",
+      "quote": "un triptyque dont le centre est perdu",
+      "language": "fr",
+      "source": "https://collections.louvre.fr/en/ark:/53355/cl010062860"
+    },
+    {
+      "id": "pa-6",
+      "about": [
+        "new_haven"
+      ],
+      "says": "The Louvre gives the Yale panel as 39 cm high and 31 cm wide.",
+      "quote": "du panneau de Yale (H. 0. 39 ; L. 0. 31)",
+      "language": "fr",
+      "source": "https://collections.louvre.fr/en/ark:/53355/cl010062860"
+    }
+  ],
+  "silent_about": [],
+  "checked_on": "2026-12-24"
+}

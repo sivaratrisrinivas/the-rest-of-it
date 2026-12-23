@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "desk_paris"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

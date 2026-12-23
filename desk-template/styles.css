@@ -1,0 +1,24 @@
+/* Desk look: dark gallery palette from the brief. System fonts for Gate 1; hosted fonts come in Gate 4. */
+:root { --bg: #181614; --fg: #F0EADE; --quiet: #A89E8E; --accent: #E2684A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+a { color: var(--accent); }
+.disclaimer { margin: 0; padding: 10px 20px; border-bottom: 1px solid #3a342e; color: var(--quiet); font-size: 14px; text-align: center; }
+.desk-header { padding: 28px 20px 8px; max-width: 1100px; margin: 0 auto; }
+.eyebrow { color: var(--quiet); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+h1 { font-size: 2.2rem; margin: 6px 0; }
+.meta { color: var(--quiet); margin: 0; }
+.desk-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; max-width: 1100px; margin: 0 auto; padding: 16px 20px 48px; }
+figure { margin: 0; }
+#piece-image { display: block; max-width: 100%; max-height: 620px; width: auto; }
+.outline { border: 2px dashed var(--quiet); padding: 60px 20px; color: var(--quiet); text-align: center; }
+figcaption, .source-line { color: var(--quiet); font-size: 14px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+.facts dt { color: var(--quiet); }
+.facts dd { margin: 0; }
+.claims { padding-left: 18px; }
+.claims li { margin-bottom: 14px; }
+.claims p { margin: 0; }
+blockquote { margin: 4px 0; color: var(--quiet); font-style: italic; }
+@media (max-width: 760px) { .desk-layout { grid-template-columns: 1fr; } }

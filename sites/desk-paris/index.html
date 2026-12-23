@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unofficial desk for the Paris piece of a dismantled Bosch triptych, built from the museum's public record.">
+    <title>Paris desk · The Rest of It</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <p class="disclaimer" role="note">Unofficial. Built from the museum's public record. Not run by the museum.</p>
+    <header class="desk-header">
+      <p class="eyebrow">The Rest of It · Paris desk</p>
+      <h1 id="piece-title">La Nef des fous</h1>
+      <p class="meta">Musée du Louvre, Paris · RF 2218</p>
+    </header>
+    <main class="desk-layout">
+      <section class="piece" aria-labelledby="piece-title">
+        <figure id="piece-figure">
+          <img id="piece-image" src="img/piece.jpg" alt="La Nef des fous, Musée du Louvre, Paris">
+          <figcaption id="piece-credit"></figcaption>
+        </figure>
+        <dl class="facts" id="piece-facts"></dl>
+        <h2>What this museum's public text says</h2>
+        <ul class="claims" id="claims"></ul>
+        <p class="source-line">Source: <a id="museum-link" href="https://collections.louvre.fr/en/ark:/53355/cl010062860" rel="noopener">the museum's collection record</a>. Machine-readable copy: <a href="piece.json">piece.json</a>.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Paris desk</h2>
+        <p>This desk answers only from the museum's public record of this piece. If the record does not mention something, it says so.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <details class="assistant-settings">
+            <summary>⚙ AI model settings</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="desk.js"></script>
+  </body>
+</html>

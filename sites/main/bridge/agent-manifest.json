@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "rest_of_it"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

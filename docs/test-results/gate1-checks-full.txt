@@ -1,0 +1,126 @@
+
+===== build --check desk-paris (exit 0)
+Network: desk_paris
+Front agent: desk_paris_assistant
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - desk_paris_assistant: 764 instruction chars (+0 CRUSE context added by the runtime); tools: [website_get_piece]
+  - website_get_piece: toolbox agent for the website action get_piece (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: desk_paris_assistant: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.
+OK: these files are up to date:
+  - sites/desk-paris/desk_paris.network.json
+  - sites/desk-paris/agent-mcp.json
+  - sites/desk-paris/.well-known/nsdeploy.json
+  - sites/desk-paris/.well-known/nsdeploy-agent.json
+  - sites/desk-paris/bridge/action-bridge.html
+  - sites/desk-paris/bridge/agent-manifest.json
+
+===== build --check main (exit 0)
+Network: rest_of_it
+Front agent: guide
+Agents: 2
+Toolbox agents for website actions: 3, 3 of them added by this build for names agents list
+  - guide: 1450 instruction chars (+0 CRUSE context added by the runtime); tools: [joiner, http://127.0.0.1:8081/desk_paris]
+  - joiner: 870 instruction chars (+0 CRUSE context added by the runtime); tools: [website_get_picture, website_place_piece, website_run_checks]
+  - website_get_picture: toolbox agent for the website action get_picture (added)
+  - website_place_piece: toolbox agent for the website action place_piece (added)
+  - website_run_checks: toolbox agent for the website action run_checks (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: desk_paris -> http://127.0.0.1:8081/desk_paris ("Paris desk (unofficial)")
+  Before hosting: http://127.0.0.1:8081/desk_paris works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: guide: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.
+WARNING: joiner: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.
+WARNING: guide: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules.
+OK: these files are up to date:
+  - sites/main/rest_of_it.network.json
+  - sites/main/agent-mcp.json
+  - sites/main/.well-known/nsdeploy.json
+  - sites/main/.well-known/nsdeploy-agent.json
+  - sites/main/bridge/action-bridge.html
+  - sites/main/bridge/agent-manifest.json
+
+===== check_partner desk-paris from main (exit 0)
+Partner network: http://127.0.0.1:8081/desk_paris
+Caller origin: http://localhost:8080
+Read: http://127.0.0.1:8081/agent-manifest.json (200)
+Read: http://127.0.0.1:8081/desk_paris.network.json (200)
+Read: http://127.0.0.1:8081/links.json (200)
+Read: http://127.0.0.1:8081/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:8081/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:8081/bridge/agent-manifest.json (200)
+Read: http://127.0.0.1:8081/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://127.0.0.1:8081/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the Paris desk. This desk is unofficial: it was built from the museum's public record and is not run by the museum."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - desk_paris_assistant (front agent): model alibaba/qwen3.8-flash, max_steps 8
+      website action get_piece, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:8081"
+  tools of the calling agent: "http://127.0.0.1:8081/desk_paris"
+  link_labels in the .hocon: "http://127.0.0.1:8081/desk_paris": "Paris desk (unofficial)" (suggested; write your own)
+  Tool name the model sees: desk_paris
+
+OK: http://127.0.0.1:8081/desk_paris can be called from http://localhost:8080.
+
+===== conformance main (exit 1)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://localhost:8080/ (Chrome/157.0.8103.78, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 7 model requests for api.otari.ai with the instructions of guide, joiner, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check couldn't make its one real model request: Otari didn't answer after 3 tries (its CORS preflight got no answer: net::ERR_TUNNEL_CONNECTION_FAILED). Try again later.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_picture was offered to joiner, called, and its result came back.
+WARN    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          INFO: No action an agent can call is marked irreversible, so none needed a question.
+          website_place_piece has "place" in its name, which often means an action can't be undone, but it isn't marked irreversible. If it can't be undone, mark it irreversible, such as with effect: "irreversible" in its action definition. If it can be undone, you can ignore this.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          The page asked before it contacted desk_paris. The check said no, and the page sent it nothing.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: FAIL. Nothing failed, but the check couldn't make its one real model request: Otari didn't answer after 3 tries (its CORS preflight got no answer: net::ERR_TUNNEL_CONNECTION_FAILED). Try again later.
+
+===== conformance desk-paris (exit 1)
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://127.0.0.1:8081/ (Chrome/157.0.8103.78, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 4 model requests for api.otari.ai with the instructions of desk_paris_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check couldn't make its one real model request: Otari didn't answer after 3 tries (its CORS preflight got no answer: net::ERR_TUNNEL_CONNECTION_FAILED). Try again later.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_piece was offered to desk_paris_assistant, called, and its result came back.
+INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          No action an agent can call is marked irreversible, so none needed a question.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Result: FAIL. Nothing failed, but the check couldn't make its one real model request: Otari didn't answer after 3 tries (its CORS preflight got no answer: net::ERR_TUNNEL_CONNECTION_FAILED). Try again later.
