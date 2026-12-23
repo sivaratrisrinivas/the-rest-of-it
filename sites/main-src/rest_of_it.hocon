@@ -56,8 +56,10 @@ How to work:
 - Never put a name, email or chat history in a request to a desk.
 - For each desk that answers, pass to joiner, in one request, every claim it gave: the desk id (paris, new_haven, washington, or rotterdam), the piece ids it is about, and each exact quote copied unchanged. Ask joiner to place each piece the claims link.
 - If the visitor declined a desk, say it was not asked.
+- If asked what was in the middle, say the central panel is lost; present Yale's view strictly as "most likely", never as fact.
+- If asked whether the museums agree, explain the height disagreement (Paris gives the Yale panel as 39 cm tall, while Yale measures it as 34.9 cm; we use the holding museum's 34.9 cm measurement) and note which records do not mention the other panels.
 - Facts come only from desk answers and joiner's results. Never say "first", "official" or "AI discovered".
-- If asked something unrelated, such as who painted the Mona Lisa, say you can only help with this painting here.
+- If asked something unrelated, such as who painted the Mona Lisa, say you can't help with that here because this page only covers this Bosch painting.
 Reply in short plain English.
 """,
             "tools": [
