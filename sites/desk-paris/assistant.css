@@ -74,3 +74,15 @@ body > dialog button { margin-right: 8px; }
 #agent-app select,
 #agent-app textarea { background: #2a2622 !important; color: #F0EADE !important; border-color: #3a342e !important; }
 #agent-app .ns-w-choice:hover:not(:disabled) { background: #332e29; }
+
+/* UI pass: hide starter developer chrome. Page CSS only; runtime/ is unchanged. */
+#agent-app .ns-devtoggle,
+#agent-app .ns-llmbadge,
+#agent-app .ns-action-status,
+#agent-app #ns-newchat,
+#agent-app [data-ns-slot="agents"] { display: none !important; }
+#agent-app .ns-header { padding-bottom: 0; }
+.assistant-panels { grid-template-columns: minmax(0, 1fr); }
+.assistant-settings > summary { color: var(--quiet); font-size: 14px; }
+.assistant-settings[open] > summary { color: var(--fg); }
+#assistant-status.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -21,6 +21,7 @@ function showRefusal(reason) {
   const li = document.createElement("li");
   li.textContent = reason;
   $("refusals").append(li);
+  updateStartAgain();
 }
 
 const animatedSlots = new Set();
@@ -61,7 +62,23 @@ function draw(picture) {
     }
   }
   const names = Object.keys(picture.placed);
-  status(names.length ? "Placed: " + names.join(", ") + "." : "Only the Washington panel is shown.");
+  const cities = names.map((id) => CITY_NAMES[id] || id);
+  status(names.length ? "Placed: " + cities.join(", ") + "." : "Only the Washington panel is shown.");
+  updateStartAgain();
+}
+
+const CITY_NAMES = { paris: "Paris", new_haven: "New Haven", washington: "Washington", rotterdam: "Rotterdam" };
+
+// UI pass: "Start again" shows only once something has happened (a piece placed, a run
+// started, or a refusal shown), so Screen 1 has no dead controls.
+let runStarted = false;
+function updateStartAgain() {
+  const button = $("start-again");
+  const happened = runStarted
+    || Object.keys(getPicture().placed).length > 0
+    || $("refusals").children.length > 0
+    || [...document.querySelectorAll(".slot-label")].some((l) => l.dataset.original && l.textContent !== l.dataset.original);
+  button.hidden = !happened;
 }
 onChange(draw);
 // Show every refusal, including ones caused by the assistant's place_piece calls.
@@ -153,7 +170,7 @@ export async function showChecks() {
   if (!result.height_check && !result.conflict_check) {
     const li = document.createElement("li");
     li.textContent = result.placed.length
-      ? "Placed pieces: " + result.placed.join(", ") + ". Allow both Paris and New Haven to run the height and conflict checks."
+      ? "Placed pieces: " + result.placed.map((id) => CITY_NAMES[id] || id).join(", ") + ". Allow both Paris and New Haven to run the height and conflict checks."
       : "The height and conflict checks run once Paris and New Haven are placed.";
     list.append(li);
   }
@@ -280,8 +297,8 @@ function askWithAI() {
 }
 
 $("img-washington").src = "img/washington.jpg";
-$("watch-no-ai").addEventListener("click", () => { $("refusals").replaceChildren(); watchWithoutAI(); });
-$("ask-desks").addEventListener("click", askWithAI);
+$("watch-no-ai").addEventListener("click", () => { runStarted = true; updateStartAgain(); $("refusals").replaceChildren(); watchWithoutAI(); });
+$("ask-desks").addEventListener("click", () => { runStarted = true; updateStartAgain(); askWithAI(); });
 $("start-again").addEventListener("click", () => {
   startAgain();
   noAiLog.length = 0;
@@ -289,13 +306,18 @@ $("start-again").addEventListener("click", () => {
   $("refusals").replaceChildren();
   $("no-ai-label").hidden = true;
   delete document.body.dataset.mode;
+  runStarted = false;
   for (const label of document.querySelectorAll(".slot-label")) {
     if (label.dataset.original) label.textContent = label.dataset.original;
   }
   showChecks();
+  updateStartAgain();
+  const again = $("start-again");
+  if (again.hidden && (document.activeElement === document.body || document.activeElement === again)) $("ask-desks").focus();
 });
 
 showChecks();
+updateStartAgain();
 
 // For tests and debugging: the same checks, callable from the page.
 window.restOfIt = { placePiece, getPicture, runChecks, startAgain, recordConsent, noAiLog };

@@ -33,6 +33,11 @@ export class AssistantMount {
    */
   static async start() {
     const status = document.querySelector("#assistant-status");
+    // UI pass: AI model settings starts closed, even with no key saved. The visitor can
+    // still open it by its summary.
+    const settingsPanel = document.querySelector("#agent-app details.assistant-settings");
+    let settingsTouched = false;
+    settingsPanel?.querySelector(":scope > summary")?.addEventListener("click", () => { settingsTouched = true; });
     const siteBase = new URL("./", import.meta.url).href;
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
@@ -52,7 +57,11 @@ export class AssistantMount {
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
+      } else {
+        AssistantMount.quietSetupMessage();
       }
+      status.classList.add("quiet");
+      if (settingsPanel && !settingsTouched) settingsPanel.open = false;
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -79,8 +88,17 @@ export class AssistantMount {
    * Replace the runtime's general first chat message with GREETING. "New chat" keeps the
    * first message, so the greeting stays for the whole visit.
    */
+
+  /**
+   * Replace the runtime's long "connect a provider" chat message with one short line.
+   */
+  static quietSetupMessage() {
+    const opening = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (opening) opening.textContent = "Add your AI key in AI model settings to ask this desk.";
+  }
+
   static greet() {
-    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    const opening = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) {
       first.textContent = AssistantMount.GREETING;
     }

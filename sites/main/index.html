@@ -19,7 +19,7 @@
       <div class="actions">
         <button type="button" id="ask-desks">Ask the other museums</button>
         <button type="button" id="watch-no-ai" class="link-button">Watch it without AI</button>
-        <button type="button" id="start-again" class="link-button">Start again</button>
+        <button type="button" id="start-again" class="link-button" hidden>Start again</button>
       </div>
       <p id="no-ai-label" class="no-ai" hidden>No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.</p>
       <p id="loading-note" class="loading-note" role="status" aria-live="polite" hidden></p>
@@ -113,8 +113,7 @@
 
         <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
           <h2 id="assistant-heading">Ask The Rest of It</h2>
-          <p>The guide asks the museum desks, and only after you agree on a card for each one.</p>
-          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing is sent to a desk before you agree.</p>
+          <p class="assistant-note">The guide asks each museum desk only after you agree on its card. Your messages go only to the AI provider you choose in AI model settings.</p>
           <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>

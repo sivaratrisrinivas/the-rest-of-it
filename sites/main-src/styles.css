@@ -189,3 +189,11 @@ button:disabled { opacity: 0.55; cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* UI pass: one unmistakable primary action on Screen 1. */
+#ask-desks { padding: 12px 22px; font-size: 1.05rem; letter-spacing: .01em; }
+#watch-no-ai { background: transparent; border: 0; padding: 9px 4px; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
+#watch-no-ai:hover { color: var(--fg); text-decoration-color: var(--quiet); }
+#start-again { background: transparent; border: 0; padding: 9px 4px; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
+#start-again:hover { color: var(--fg); }
+#start-again[hidden] { display: none; }
