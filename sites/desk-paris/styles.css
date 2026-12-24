@@ -117,3 +117,13 @@ figcaption { margin-top: 16px; }
 }
 .facts dt { color: #5a4d3d; }
 .outline { background: transparent; }
+
+/* Conservation Table atmosphere: warm dark walnut + overhead lamp glow. */
+:root { --bg: #171411; }
+body {
+  background-color: #171411;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(226, 189, 134, 0.10) 0%, rgba(168, 131, 84, 0.035) 44%, rgba(23, 20, 17, 0) 74%),
+    radial-gradient(ellipse 100% 92% at 50% 50%, rgba(23, 20, 17, 0) 58%, rgba(8, 6, 5, 0.56) 100%);
+  background-attachment: fixed;
+}

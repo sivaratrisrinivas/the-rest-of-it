@@ -19,16 +19,20 @@
       <rect width="100%" height="100%" filter="url(#wall-grain)"/>
     </svg>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="top">
-      <h1>This painting is in four cities.</h1>
-      <p class="quote">“we are left with many unanswered questions” <span>· National Gallery of Art audio guide, <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">Death and the Miser</a></span></p>
-      <div class="actions">
-        <button type="button" id="ask-desks">Ask the other museums</button>
-        <button type="button" id="watch-no-ai" class="link-button">Watch without AI</button>
-        <button type="button" id="start-again" class="link-button" hidden>Start again</button>
+      <div class="top-row">
+        <h1>This painting is in four cities.</h1>
+        <div class="actions">
+          <button type="button" id="ask-desks">Ask the other museums</button>
+          <button type="button" id="watch-no-ai" class="link-button">Watch without AI</button>
+          <button type="button" id="start-again" class="link-button" hidden>Start again</button>
+        </div>
       </div>
-      <p id="no-ai-label" class="no-ai" hidden>No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.</p>
-      <p id="loading-note" class="loading-note" role="status" aria-live="polite" hidden></p>
+      <div class="status-strip">
+        <p id="no-ai-label" class="no-ai" hidden>No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.</p>
+        <p id="loading-note" class="loading-note" role="status" aria-live="polite" hidden></p>
+      </div>
     </header>
 
     <main id="main-content" class="page">
@@ -36,13 +40,19 @@
         <h2 id="picture-heading" class="visually-hidden">The painting</h2>
         <div class="triptych-stage" id="stage">
           <div class="wing-column left-wing-column">
-            <div class="left-wing-stack framed-wing">
-              <div class="slot slot-paris" data-slot="paris">
-                <span class="slot-label" data-original="Paris">Paris</span>
+            <div class="wing-frame-wrap left-wing-wrap">
+              <div class="caliper caliper-left" data-caliper="left" aria-hidden="true">
+                <span class="caliper-line"></span>
+                <span class="caliper-readout">92.9 cm</span>
               </div>
-              <div class="saw-cut" aria-hidden="true"></div>
-              <div class="slot slot-new-haven" data-slot="new_haven">
-                <span class="slot-label" data-original="New Haven">New Haven</span>
+              <div class="left-wing-stack framed-wing">
+                <div class="slot slot-paris" data-slot="paris">
+                  <span class="slot-label" data-original="Paris">Paris</span>
+                </div>
+                <div class="saw-cut" aria-hidden="true"></div>
+                <div class="slot slot-new-haven" data-slot="new_haven">
+                  <span class="slot-label" data-original="New Haven">New Haven</span>
+                </div>
               </div>
             </div>
             <div class="slip-row">
@@ -68,8 +78,14 @@
           </div>
 
           <div class="wing-column right-wing-column">
-            <div class="slot slot-washington placed" data-slot="washington">
-              <img id="img-washington" alt="Death and the Miser, National Gallery of Art, Washington">
+            <div class="wing-frame-wrap right-wing-wrap">
+              <div class="slot slot-washington placed" data-slot="washington">
+                <img id="img-washington" alt="Death and the Miser, National Gallery of Art, Washington">
+              </div>
+              <div class="caliper caliper-right" data-caliper="right" aria-hidden="true">
+                <span class="caliper-line"></span>
+                <span class="caliper-readout">93 cm</span>
+              </div>
             </div>
             <div class="slip-row"><span class="inv-slip slip-washington" data-slip="washington">Inv. 1952.5.33 · Washington</span></div>
             <div class="panel-caption">
@@ -96,52 +112,65 @@
             </div>
           </div>
         </div>
-        <p class="credits">Hieronymus Bosch, about 1500. Panels to scale. Images: <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">National Gallery of Art</a>; <a href="https://artgallery.yale.edu/collections/objects/43515" rel="noopener">Yale University Art Gallery</a>; Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_011.jpg" rel="noopener">Louvre</a> and <a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_112.jpg" rel="noopener">Rotterdam</a> panels).</p>
+
+        <footer class="table-caption-bar">
+          <p class="quote">“we are left with many unanswered questions” <span>· National Gallery of Art audio guide, <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">Death and the Miser</a></span></p>
+          <p class="credits">Hieronymus Bosch, about 1500. Panels to scale. Images: <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">National Gallery of Art</a>; <a href="https://artgallery.yale.edu/collections/objects/43515" rel="noopener">Yale University Art Gallery</a>; Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_011.jpg" rel="noopener">Louvre</a> and <a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_112.jpg" rel="noopener">Rotterdam</a> panels).</p>
+        </footer>
         <p id="picture-status" class="quiet" role="status" aria-live="polite">Only the Washington panel is shown.</p>
         <ul id="refusals" class="refusals" aria-live="polite"></ul>
       </section>
 
-      <div class="lower-grid">
-        <div class="evidence-column" id="evidence" hidden>
-          <section class="checks" aria-labelledby="checks-heading">
-            <h2 id="checks-heading" class="visually-hidden">Checks</h2>
-            <ul id="checks-list"><li>The height and conflict checks run once Paris and New Haven are placed.</li></ul>
-          </section>
+      <div class="evidence-ledger" id="evidence" hidden>
+        <section class="checks" aria-labelledby="checks-heading">
+          <h2 id="checks-heading" class="ledger-eyebrow">Conservation measurements</h2>
+          <ul id="checks-list"><li>The height and conflict checks run once Paris and New Haven are placed.</li></ul>
+        </section>
 
-          <section class="who-says-so" aria-labelledby="who-heading">
-            <h2 id="who-heading">Who says so?</h2>
-            <table class="who-table" id="who-says-so">
-              <thead>
-                <tr>
-                  <th scope="col">Piece</th>
-                  <th scope="col">Who links it to this painting?</th>
-                  <th scope="col">What its own museum says</th>
-                </tr>
-              </thead>
-              <tbody id="who-body"></tbody>
-            </table>
-          </section>
-        </div>
-
-        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-          <h2 id="assistant-heading" class="visually-hidden">Ask The Rest of It</h2>
-          <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-          <div id="agent-app">
-            <div data-ns-slot="header"></div>
-            <div class="assistant-panels">
-              <div data-ns-slot="chat"></div>
-              <div data-ns-slot="agents"></div>
-            </div>
-            <details class="assistant-settings">
-              <summary>AI model settings</summary>
-              <div data-ns-slot="settings"></div>
-            </details>
-          </div>
+        <section class="who-says-so" aria-labelledby="who-heading">
+          <h2 id="who-heading">Who says so?</h2>
+          <table class="who-table" id="who-says-so">
+            <thead>
+              <tr>
+                <th scope="col">Piece</th>
+                <th scope="col">Who links it to this painting?</th>
+                <th scope="col">What its own museum says</th>
+              </tr>
+            </thead>
+            <tbody id="who-body"></tbody>
+          </table>
         </section>
       </div>
     </main>
 
+    <section id="assistant" class="assistant table-dock" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" class="visually-hidden">Ask The Rest of It</h2>
+      <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div id="chat-drawer" class="assistant-panels">
+          <div class="drawer-header">
+            <span class="drawer-title">Conservation notes &amp; Q&amp;A</span>
+            <button type="button" id="chat-close" class="drawer-close" aria-label="Close Q&amp;A drawer">Close</button>
+          </div>
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div class="dock-bar">
+          <button type="button" id="chat-toggle" class="dock-pill" aria-expanded="false" aria-controls="chat-drawer">Ask about the painting</button>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <details class="assistant-settings">
+            <summary>AI key &amp; settings</summary>
+            <div class="settings-popover">
+              <div data-ns-slot="settings"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <dialog id="own-consent" class="own-consent" aria-labelledby="own-consent-title">
+      <p class="consent-kicker">Museum desk request</p>
       <h2 id="own-consent-title" tabindex="-1"></h2>
       <p id="own-consent-site"></p>
       <p id="own-consent-ask"></p>

@@ -7,10 +7,16 @@ const $ = (id) => document.getElementById(id);
 const INITIAL_STATUS = "Only the Washington panel is shown.";
 const status = (text) => {
   $("picture-status").textContent = text;
-  // Text strip: the resting status repeats what the picture already shows; keep it for
-  // screen readers and show it only when it says something new.
   $("picture-status").classList.toggle("quiet", text === INITIAL_STATUS);
 };
+
+function setDrawerOpen(open) {
+  const dock = $("assistant");
+  const toggle = $("chat-toggle");
+  if (!dock) return;
+  dock.classList.toggle("drawer-open", open);
+  if (toggle) toggle.setAttribute("aria-expanded", String(open));
+}
 
 function setLoading(text) {
   const el = $("loading-note");
@@ -34,7 +40,6 @@ function showRefusal(reason) {
 
 const animatedSlots = new Set();
 
-// Tactile pass: each placed piece gets its archival inventory slip.
 function updateSlip(id, placed, arrived) {
   const slip = document.querySelector('.inv-slip[data-slip="' + id + '"]');
   if (!slip) return;
@@ -46,6 +51,13 @@ function updateSlip(id, placed, arrived) {
     slip.classList.add("slip-arrive");
   }
   if (!placed) slip.classList.remove("slip-arrive");
+}
+
+function updateCalipers(picture) {
+  const stage = $("stage");
+  if (!stage) return;
+  const ready = Boolean(picture.placed.paris && picture.placed.new_haven);
+  stage.classList.toggle("calipers-active", ready);
 }
 
 function draw(picture) {
@@ -84,7 +96,6 @@ function draw(picture) {
       slot.prepend(box);
     }
   }
-  // Left wing settles as one framed panel when either half arrives.
   const leftWing = document.querySelector(".framed-wing");
   if (leftWing) {
     const halfNew = ["paris", "new_haven"].some((id) => {
@@ -93,6 +104,7 @@ function draw(picture) {
     });
     leftWing.classList.toggle("just-placed", halfNew);
   }
+  updateCalipers(picture);
   refreshSlotLabels();
   const names = Object.keys(picture.placed);
   const cities = names.map((id) => CITY_NAMES[id] || id);
@@ -102,8 +114,6 @@ function draw(picture) {
 
 const CITY_NAMES = { paris: "Paris", new_haven: "New Haven", washington: "Washington", rotterdam: "Rotterdam" };
 
-// UI pass: "Start again" shows only once something has happened (a piece placed, a run
-// started, or a refusal shown), so Screen 1 has no dead controls.
 let runStarted = false;
 function updateStartAgain() {
   const button = $("start-again");
@@ -113,16 +123,14 @@ function updateStartAgain() {
     || [...document.querySelectorAll(".slot-label")].some((l) => l.dataset.original && l.textContent !== l.dataset.original);
   button.hidden = !happened;
 }
-// Text strip: empty slots stay blank, like the reference layout. A label is shown only
-// when it says something new ("Not asked", "Could not reach desk").
+
 function refreshSlotLabels() {
   for (const label of document.querySelectorAll(".slot-label")) {
-    const isDefault = !!label.dataset.original && label.textContent.trim() === label.dataset.original;
     label.classList.remove("quiet");
   }
 }
+
 onChange(draw);
-// Show every refusal, including ones caused by the assistant's place_piece calls.
 onAttempt((result) => {
   if (!result.ok) showRefusal(result.reason);
   else showChecks();
@@ -216,14 +224,12 @@ export async function showChecks() {
     list.append(li);
   }
   if (Array.isArray(result.who_says_so)) renderWhoSaysSo(result.who_says_so);
-  // Text strip: the checks and "Who says so?" stay hidden until a desk piece is placed
-  // or a refusal is shown.
   const evidence = $("evidence");
   if (evidence) evidence.hidden = !(result.placed.length || $("refusals").children.length);
   refreshSlotLabels();
 }
 
-// Our own consent card for the no-AI mode.
+// Spatial consent slip for Watch without AI.
 function askOwnConsent(desk) {
   const dialog = $("own-consent");
   $("own-consent-title").textContent = "Contact " + desk.label + "?";
@@ -247,7 +253,6 @@ function askOwnConsent(desk) {
   });
 }
 
-// Read get_piece through the starter's action bridge. Returns {piece, path}.
 async function readDeskThroughBridge(desk) {
   const client = new ActionBridgeClient(desk.origin + "/bridge/action-bridge.html", desk.label);
   try {
@@ -337,6 +342,7 @@ function askWithAI() {
     document.querySelector(".assistant-settings")?.setAttribute("open", "");
     return;
   }
+  setDrawerOpen(true);
   input.value = "Ask the other museums about this painting.";
   input.dispatchEvent(new Event("input", { bubbles: true }));
   document.querySelector("#ns-send")?.click();
@@ -345,6 +351,19 @@ function askWithAI() {
 $("img-washington").src = "img/washington.jpg";
 $("watch-no-ai").addEventListener("click", () => { runStarted = true; updateStartAgain(); $("refusals").replaceChildren(); watchWithoutAI(); });
 $("ask-desks").addEventListener("click", () => { runStarted = true; updateStartAgain(); askWithAI(); });
+$("chat-toggle")?.addEventListener("click", () => {
+  const open = !$("assistant")?.classList.contains("drawer-open");
+  setDrawerOpen(open);
+  if (open) {
+    const input = document.querySelector("#ns-input");
+    if (input && !input.disabled) input.focus();
+  }
+});
+$("chat-close")?.addEventListener("click", () => {
+  setDrawerOpen(false);
+  $("chat-toggle")?.focus();
+});
+
 $("start-again").addEventListener("click", () => {
   startAgain();
   noAiLog.length = 0;
@@ -356,6 +375,7 @@ $("start-again").addEventListener("click", () => {
   for (const label of document.querySelectorAll(".slot-label")) {
     if (label.dataset.original) label.textContent = label.dataset.original;
   }
+  updateCalipers(getPicture());
   showChecks();
   updateStartAgain();
   const again = $("start-again");

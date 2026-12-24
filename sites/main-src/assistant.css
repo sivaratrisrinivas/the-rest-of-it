@@ -1,28 +1,174 @@
-/* Assistant layout themed to the dark gallery palette (#181614 / #F0EADE / #A89E8E / #E2684A). */
-.assistant { margin-top: 0; }
-.assistant-note { color: var(--quiet); font-size: 14px; }
+/* Conservation Table floating bottom-edge Q&A dock, drawer, and spatial AI consent slip. */
+.table-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.table-dock > * { pointer-events: auto; }
 
 #agent-app {
   --ns-font: "Source Sans 3", system-ui, sans-serif;
-  --ns-bg: #201d1a;
+  --ns-bg: #1e1a16;
   --ns-fg: #F0EADE;
   --ns-primary: #b84b30;
   --ns-accent: #E2684A;
-  --ns-border: #3a342e;
-  --ns-panelbg: #201d1a;
-  --ns-msgbg: #2a2622;
+  --ns-border: #3a332c;
+  --ns-panelbg: #1e1a16;
+  --ns-msgbg: #29241f;
   --ns-muted: #A89E8E;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(640px, 100%);
+  pointer-events: none;
 }
 
+#agent-app > * { pointer-events: auto; }
+
+/* Sleek floating bottom-edge pill bar. */
+.dock-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 10px;
+  background: rgba(29, 25, 21, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 164, 98, 0.32);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  max-width: 100%;
+}
+
+.dock-pill {
+  background: transparent;
+  border: 0;
+  color: var(--fg);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 150ms ease, color 150ms ease;
+}
+.dock-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C9A462;
+  opacity: 0.9;
+}
+.dock-pill:hover { background: rgba(255, 250, 240, 0.08); }
+#assistant.drawer-open .dock-pill { background: rgba(201, 164, 98, 0.16); color: #F7F1E5; }
+
+.dock-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(201, 164, 98, 0.25);
+  flex: none;
+}
+
+/* AI key & settings stays directly visible & clickable in the dock bar; opens upward as a popover. */
+.assistant-settings {
+  position: static;
+  margin: 0;
+}
+.assistant-settings > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--quiet);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+.assistant-settings > summary::-webkit-details-marker { display: none; }
+.assistant-settings > summary:hover { color: var(--fg); background: rgba(255, 250, 240, 0.06); }
+.assistant-settings[open] > summary { color: var(--fg); background: rgba(201, 164, 98, 0.15); }
+
+.settings-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  width: min(440px, calc(100vw - 32px));
+  max-height: 70vh;
+  overflow: auto;
+  padding: 14px 16px;
+  background: rgba(28, 24, 20, 0.96);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 164, 98, 0.36);
+  border-radius: 6px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72);
+  z-index: 50;
+}
+
+/* Floating Q&A drawer above the dock bar. Collapsed on load; auto-opens on toggle or activity. */
 .assistant-panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  gap: 14px;
-  margin-top: 14px;
+  width: 100%;
+  margin: 0 0 10px;
+  background: rgba(26, 22, 18, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 164, 98, 0.32);
+  border-radius: 6px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
-#agent-app .ns-chat { background: var(--ns-bg); color: var(--ns-fg); }
+#assistant:not(.drawer-open):not(:has(.ns-msg:not([hidden]), .ns-consent, .ns-turn-status:not([hidden]))) .assistant-panels {
+  display: none;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(201, 164, 98, 0.18);
+  background: rgba(255, 250, 240, 0.02);
+}
+.drawer-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #C9A462;
+}
+.drawer-close {
+  background: transparent;
+  border: 0;
+  color: var(--quiet);
+  font-size: 12.5px;
+  padding: 2px 8px;
+  min-height: 28px;
+  border-radius: 3px;
+}
+.drawer-close:hover { color: var(--fg); background: rgba(255, 250, 240, 0.08); }
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 300px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { min-height: 0; border: 0; border-radius: 0; }
+#agent-app .ns-chat { background: transparent; color: var(--ns-fg); }
 #agent-app input[type="checkbox"],
 #agent-app input[type="radio"] { width: auto; }
 #agent-app .ns-header { flex-wrap: wrap; }
@@ -38,32 +184,64 @@
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
 #agent-app .ns-w-choice:disabled:hover { background: var(--ns-msgbg); }
-#agent-app .ns-consent { background: #2c241c; color: var(--ns-fg); border: 1px solid var(--ns-accent); }
-#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
 #agent-app .ns-msg { overflow-wrap: break-word; }
-#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-msg.bot[hidden] { display: none !important; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+
+/* AI consent card: while awaiting decision (.ns-consent-actions present), float directly onto the conservation table! */
+#agent-app .ns-consent {
+  background: #272019;
+  color: var(--ns-fg);
+  border: 1px solid rgba(201, 164, 98, 0.5);
+  border-radius: 4px;
+}
+#agent-app .ns-consent:has(.ns-consent-actions) {
+  position: fixed;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 80;
+  width: min(450px, calc(100vw - 32px));
+  padding: 20px 22px;
+  background: rgba(31, 26, 22, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 164, 98, 0.56);
+  box-shadow:
+    0 0 0 100vmax rgba(12, 10, 8, 0.36),
+    0 24px 64px rgba(0, 0, 0, 0.78);
+}
+#agent-app .ns-consent-actions { flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #agent-app .ns-consent-actions button { white-space: nowrap; }
-.assistant-settings { margin-top: 12px; }
-.assistant-settings summary { cursor: pointer; padding: 6px 0; color: var(--fg); }
 
-body > dialog h2 { margin: 0 0 12px; font: 600 1.25em "Newsreader", Georgia, serif; }
-body > dialog button { margin-right: 8px; }
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; background: #221f1c; color: #F0EADE; border: 1px solid #A89E8E; padding: 24px; font: 16px "Source Sans 3", system-ui, sans-serif; }
-.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
-.assistant-review dt { font-weight: 600; }
-.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
-.assistant-review details { margin: 12px 0; }
-.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+/* Hide starter developer chrome (runtime/ is untouched). */
+#agent-app .ns-devtoggle,
+#agent-app .ns-llmbadge,
+#agent-app .ns-action-status,
+#agent-app #ns-newchat,
+#agent-app [data-ns-slot="agents"],
+#agent-app [data-ns-slot="header"] { display: none !important; }
 
-@media (max-width: 900px) {
-  .assistant-panels { grid-template-columns: 1fr; }
-  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 460px; }
-  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
-  .assistant-review dd { margin-bottom: 8px; }
+#assistant-status {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--quiet);
+  background: rgba(23, 20, 17, 0.9);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+#assistant-status.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  padding: 0;
+  margin: 0;
 }
 
-/* Override starter runtime's hardcoded white card/input backgrounds so text stays crisp on dark ground. */
+/* Override starter runtime's hardcoded light backgrounds. */
 #agent-app .ns-anode,
 #agent-app .ns-modal-card,
 #agent-app .ns-tbox,
@@ -72,30 +250,41 @@ body > dialog button { margin-right: 8px; }
 #agent-app input[type="password"],
 #agent-app input[type="url"],
 #agent-app select,
-#agent-app textarea { background: #2a2622 !important; color: #F0EADE !important; border-color: #3a342e !important; }
-#agent-app .ns-w-choice:hover:not(:disabled) { background: #332e29; }
+#agent-app textarea,
+#agent-app input#ns-input {
+  background: #29241f !important;
+  color: #F0EADE !important;
+  border-color: #3a332c !important;
+}
+#agent-app .ns-w-choice:hover:not(:disabled) { background: #342e28; }
 
-/* UI pass: hide starter developer chrome. Page CSS only; runtime/ is unchanged. */
-#agent-app .ns-devtoggle,
-#agent-app .ns-llmbadge,
-#agent-app .ns-action-status,
-#agent-app #ns-newchat,
-#agent-app [data-ns-slot="agents"] { display: none !important; }
-#agent-app .ns-header { padding-bottom: 0; }
-.assistant-panels { grid-template-columns: minmax(0, 1fr); }
-.assistant-settings > summary { color: var(--quiet); font-size: 14px; }
-.assistant-settings[open] > summary { color: var(--fg); }
-#assistant-status.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Text strip: no chat title bar; the chat box stands alone. */
-#agent-app [data-ns-slot="header"] { display: none !important; }
-#agent-app .ns-msg.bot[hidden] { display: none !important; }
-#agent-app input#ns-input { background: #2a2622 !important; color: #F0EADE !important; }
+body > dialog h2 { margin: 0 0 12px; font: 400 1.3rem "Newsreader", Georgia, serif; }
+body > dialog button { margin-right: 8px; }
+.assistant-review {
+  max-width: 640px;
+  width: 85%;
+  max-height: 85vh;
+  overflow: auto;
+  background: #221f1c;
+  color: #F0EADE;
+  border: 1px solid #C9A462;
+  padding: 24px;
+  font: 16px "Source Sans 3", system-ui, sans-serif;
+}
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
 
-/* Text strip: the resting chat box is compact; it grows once messages or a consent card arrive. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 340px; }
-#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { min-height: 0; }
-#agent-app.ns-composed-app [data-ns-slot="chat"]:not(:has(.ns-msg:not([hidden]), .ns-consent, .ns-turn-status:not([hidden]))) { height: 150px; }
-@media (max-width: 900px) {
-  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 320px; }
-  #agent-app.ns-composed-app [data-ns-slot="chat"]:not(:has(.ns-msg:not([hidden]), .ns-consent, .ns-turn-status:not([hidden]))) { height: 150px; }
+@media (max-width: 600px) {
+  .table-dock { bottom: 10px; padding: 0 10px; }
+  .dock-bar { gap: 4px; padding: 4px 6px; }
+  .dock-pill { font-size: 12.5px; padding: 5px 9px; }
+  .assistant-settings > summary { font-size: 12px; padding: 5px 9px; }
+  .settings-popover { right: 50%; transform: translateX(50%); width: min(366px, calc(100vw - 20px)); }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 260px; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
 }
