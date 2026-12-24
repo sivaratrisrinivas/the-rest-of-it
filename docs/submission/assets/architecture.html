@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Rest of It: architecture</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1600px; height: 900px; background: #181614; overflow: hidden; }
+  body { font-family: "Source Sans 3", sans-serif; color: #F0EADE; position: relative; }
+  .grain { position: absolute; inset: 0; opacity: 0.06; pointer-events: none; }
+  .lamp { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(214, 176, 120, 0.10), rgba(24, 22, 20, 0) 70%); }
+  h1 { font-family: "Newsreader", serif; font-weight: 400; font-size: 44px; margin: 0; letter-spacing: 0.2px; }
+  .sub { color: #A89E8E; font-size: 20px; margin-top: 6px; }
+  header { position: absolute; left: 64px; top: 44px; }
+  .rule { font-family: "Newsreader", serif; font-style: italic; font-size: 24px; color: #D8B26E; position: absolute; right: 64px; top: 62px; }
+  svg.diagram { position: absolute; left: 0; top: 0; }
+  footer { position: absolute; left: 64px; right: 64px; bottom: 30px; display: flex; justify-content: space-between; color: #A89E8E; font-size: 17px; border-top: 1px solid rgba(216, 178, 110, 0.25); padding-top: 14px; }
+</style>
+</head>
+<body>
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<div class="lamp"></div>
+<div class="lamp"></div>
+<header>
+  <h1>The Rest of It: how the pieces come back together</h1>
+  <div class="sub">Five static sites on five separate origins. Agents run in the visitor's browser. No backend, no database.</div>
+</header>
+<div class="rule">The model suggests. The code decides.</div>
+
+<svg class="diagram" width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D8B26E"/>
+    </marker>
+    <marker id="arrowCoral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#E2684A"/>
+    </marker>
+    <marker id="arrowQuiet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A89E8E"/>
+    </marker>
+  </defs>
+
+  <!-- Visitor browser boundary -->
+  <rect x="56" y="170" width="330" height="640" rx="6" fill="none" stroke="#6b6256" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="76" y="202" font-family="Source Sans 3" font-size="15" letter-spacing="2.5" fill="#A89E8E">VISITOR'S BROWSER</text>
+
+  <!-- Visitor -->
+  <rect x="84" y="226" width="274" height="118" rx="4" fill="#221f1c" stroke="#8a7350" stroke-width="2"/>
+  <text x="104" y="262" font-family="Newsreader" font-size="27" fill="#F0EADE">Visitor</text>
+  <text x="104" y="292" font-family="Source Sans 3" font-size="17" fill="#CFC6B6">Clicks “Ask the other museums”</text>
+  <text x="104" y="316" font-family="Source Sans 3" font-size="17" fill="#CFC6B6">or “Watch without AI”</text>
+
+  <!-- BYOK provider -->
+  <rect x="84" y="560" width="274" height="214" rx="4" fill="#221f1c" stroke="#8a7350" stroke-width="2"/>
+  <text x="104" y="596" font-family="Newsreader" font-size="27" fill="#F0EADE">BYOK AI provider</text>
+  <text x="104" y="626" font-family="Source Sans 3" font-size="17" fill="#CFC6B6">Otari by default, or any</text>
+  <text x="104" y="650" font-family="Source Sans 3" font-size="17" fill="#CFC6B6">OpenAI-compatible router</text>
+  <line x1="104" y1="668" x2="338" y2="668" stroke="rgba(216,178,110,0.3)"/>
+  <text x="104" y="694" font-family="Source Sans 3" font-size="16" fill="#A89E8E">Called straight from the browser.</text>
+  <text x="104" y="717" font-family="Source Sans 3" font-size="16" fill="#A89E8E">The key stays in the tab. It never</text>
+  <text x="104" y="740" font-family="Source Sans 3" font-size="16" fill="#A89E8E">goes to our sites or the desks.</text>
+
+  <!-- Main site -->
+  <rect x="470" y="170" width="560" height="640" rx="6" fill="#1e1b18" stroke="#D8B26E" stroke-width="2.5"/>
+  <text x="494" y="204" font-family="Source Sans 3" font-size="15" letter-spacing="2.5" fill="#D8B26E">MAIN SITE · ORIGIN 1 OF 5</text>
+  <text x="494" y="240" font-family="Newsreader" font-size="30" fill="#F0EADE">the-rest-of-it.pages.dev</text>
+  <text x="494" y="266" font-family="Source Sans 3" font-size="17" fill="#A89E8E">Agent network <tspan font-family="monospace">rest_of_it</tspan> · runs on the starter browser runtime</text>
+
+  <rect x="494" y="288" width="246" height="104" rx="4" fill="#27231f" stroke="#5d5347"/>
+  <text x="512" y="320" font-family="Newsreader" font-size="24" fill="#F0EADE">guide</text>
+  <text x="512" y="346" font-family="Source Sans 3" font-size="16" fill="#CFC6B6">Talks to the visitor.</text>
+  <text x="512" y="369" font-family="Source Sans 3" font-size="16" fill="#CFC6B6">Asks the three desks.</text>
+
+  <rect x="760" y="288" width="246" height="104" rx="4" fill="#27231f" stroke="#5d5347"/>
+  <text x="778" y="320" font-family="Newsreader" font-size="24" fill="#F0EADE">joiner</text>
+  <text x="778" y="346" font-family="Source Sans 3" font-size="16" fill="#CFC6B6">Reads each desk's answer</text>
+  <text x="778" y="369" font-family="Source Sans 3" font-size="16" fill="#CFC6B6">and proposes a placement.</text>
+
+  <line x1="740" y1="340" x2="760" y2="340" stroke="#A89E8E" stroke-width="1.5" marker-end="url(#arrowQuiet)"/>
+
+  <!-- Consent gate -->
+  <rect x="494" y="420" width="512" height="118" rx="4" fill="#2a211c" stroke="#E2684A" stroke-width="2"/>
+  <text x="512" y="452" font-family="Newsreader" font-size="24" fill="#F0EADE">Consent gate</text>
+  <text x="512" y="480" font-family="Source Sans 3" font-size="16.5" fill="#CFC6B6">Before each desk is contacted, a card names the site</text>
+  <text x="512" y="503" font-family="Source Sans 3" font-size="16.5" fill="#CFC6B6">and what will be asked. “No” means nothing is sent.</text>
+  <text x="512" y="526" font-family="Source Sans 3" font-size="16.5" fill="#A89E8E">Only the question goes to a desk. No name, email or chat.</text>
+
+  <!-- place_piece -->
+  <rect x="494" y="566" width="512" height="216" rx="4" fill="#27231f" stroke="#D8B26E" stroke-width="1.5"/>
+  <text x="512" y="598" font-family="Newsreader" font-size="24" fill="#F0EADE">Page code checks every placement</text>
+  <text x="512" y="630" font-family="Source Sans 3" font-size="16.5" fill="#CFC6B6"><tspan font-family="monospace" fill="#D8B26E">place_piece</tspan> accepts a piece only if:</text>
+  <text x="530" y="657" font-family="Source Sans 3" font-size="16.5" fill="#CFC6B6">1. the visitor agreed to ask that desk</text>
+  <text x="530" y="683" font-family="Source Sans 3" font-size="16.5" fill="#CFC6B6">2. the quote appears word for word in that desk's record</text>
+  <text x="530" y="709" font-family="Source Sans 3" font-size="16.5" fill="#CFC6B6">3. the piece has a real slot (the middle stays empty)</text>
+  <text x="512" y="742" font-family="Source Sans 3" font-size="16.5" fill="#A89E8E">Then code runs the height check and the 39 vs 34.9 cm check,</text>
+  <text x="512" y="765" font-family="Source Sans 3" font-size="16.5" fill="#A89E8E">and fills the “Who says so?” table from the records.</text>
+
+  <!-- Desks -->
+  <text x="1130" y="204" font-family="Source Sans 3" font-size="15" letter-spacing="2.5" fill="#A89E8E">FOUR CITY DESKS · EACH ON ITS OWN ORIGIN</text>
+
+  <g font-family="Source Sans 3">
+    <rect x="1130" y="222" width="414" height="132" rx="4" fill="#221f1c" stroke="#8a7350" stroke-width="2"/>
+    <text x="1150" y="256" font-family="Newsreader" font-size="25" fill="#F0EADE">Paris desk (unofficial)</text>
+    <text x="1150" y="282" font-size="16" fill="#A89E8E">rest-of-it-paris.pages.dev · <tspan font-family="monospace">desk_paris</tspan></text>
+    <text x="1150" y="308" font-size="16.5" fill="#CFC6B6"><tspan font-family="monospace" fill="#D8B26E">get_piece</tspan> returns the Louvre's record, RF 2218</text>
+    <text x="1150" y="334" font-size="15.5" fill="#A89E8E">Static <tspan font-family="monospace">piece.json</tspan> · quotes linked to the source</text>
+
+    <rect x="1130" y="370" width="414" height="132" rx="4" fill="#221f1c" stroke="#8a7350" stroke-width="2"/>
+    <text x="1150" y="404" font-family="Newsreader" font-size="25" fill="#F0EADE">New Haven desk (unofficial)</text>
+    <text x="1150" y="430" font-size="16" fill="#A89E8E">rest-of-it-new-haven.pages.dev · <tspan font-family="monospace">desk_new_haven</tspan></text>
+    <text x="1150" y="456" font-size="16.5" fill="#CFC6B6"><tspan font-family="monospace" fill="#D8B26E">get_piece</tspan> returns Yale's record, 1959.15.22</text>
+    <text x="1150" y="482" font-size="15.5" fill="#A89E8E">Static <tspan font-family="monospace">piece.json</tspan> · quotes linked to the source</text>
+
+    <rect x="1130" y="518" width="414" height="132" rx="4" fill="#221f1c" stroke="#8a7350" stroke-width="2"/>
+    <text x="1150" y="552" font-family="Newsreader" font-size="25" fill="#F0EADE">Washington desk (unofficial)</text>
+    <text x="1150" y="578" font-size="16" fill="#A89E8E">rest-of-it-washington.pages.dev · <tspan font-family="monospace">desk_washington</tspan></text>
+    <text x="1150" y="604" font-size="16.5" fill="#CFC6B6"><tspan font-family="monospace" fill="#D8B26E">get_piece</tspan> returns the NGA's record, 1952.5.33</text>
+    <text x="1150" y="630" font-size="15.5" fill="#A89E8E">Static <tspan font-family="monospace">piece.json</tspan> · its panel is already on screen</text>
+
+    <rect x="1130" y="666" width="414" height="132" rx="4" fill="#221f1c" stroke="#8a7350" stroke-width="2"/>
+    <text x="1150" y="700" font-family="Newsreader" font-size="25" fill="#F0EADE">Rotterdam desk (unofficial)</text>
+    <text x="1150" y="726" font-size="16" fill="#A89E8E">rest-of-it-rotterdam.pages.dev · <tspan font-family="monospace">desk_rotterdam</tspan></text>
+    <text x="1150" y="752" font-size="16.5" fill="#CFC6B6"><tspan font-family="monospace" fill="#D8B26E">get_piece</tspan> returns the Boijmans record, 1079 (OK)</text>
+    <text x="1150" y="778" font-size="15.5" fill="#A89E8E">Static <tspan font-family="monospace">piece.json</tspan> · quotes linked to the source</text>
+  </g>
+
+  <!-- Visitor -> main -->
+  <line x1="358" y1="285" x2="466" y2="285" stroke="#D8B26E" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="366" y="272" font-family="Source Sans 3" font-size="15" fill="#A89E8E">opens</text>
+
+  <!-- Browser <-> provider -->
+  <path d="M 221 344 L 221 556" stroke="#D8B26E" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="232" y="440" font-family="Source Sans 3" font-size="15" fill="#A89E8E">model calls,</text>
+  <text x="232" y="460" font-family="Source Sans 3" font-size="15" fill="#A89E8E">with the visitor's</text>
+  <text x="232" y="480" font-family="Source Sans 3" font-size="15" fill="#A89E8E">own key</text>
+  <text x="84" y="520" font-family="Source Sans 3" font-size="15" fill="#A89E8E">Only with AI. “Watch without AI”</text>
+  <text x="84" y="540" font-family="Source Sans 3" font-size="15" fill="#A89E8E">skips the model entirely.</text>
+
+  <!-- main <-> desks through one bus -->
+  <line x1="1006" y1="479" x2="1080" y2="479" stroke="#E2684A" stroke-width="2"/>
+  <line x1="1080" y1="288" x2="1080" y2="732" stroke="#E2684A" stroke-width="2"/>
+  <line x1="1080" y1="288" x2="1126" y2="288" stroke="#E2684A" stroke-width="2" marker-end="url(#arrowCoral)"/>
+  <line x1="1080" y1="436" x2="1126" y2="436" stroke="#E2684A" stroke-width="2" marker-end="url(#arrowCoral)"/>
+  <line x1="1080" y1="584" x2="1126" y2="584" stroke="#E2684A" stroke-width="2" marker-end="url(#arrowCoral)"/>
+  <line x1="1080" y1="732" x2="1126" y2="732" stroke="#E2684A" stroke-width="2" marker-end="url(#arrowCoral)"/>
+
+  <line x1="1126" y1="620" x2="1096" y2="620" stroke="#D8B26E" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="1096" y1="560" x2="1096" y2="660" stroke="#D8B26E" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="1096" y1="660" x2="1034" y2="700" stroke="#D8B26E" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <g font-family="Source Sans 3" font-size="16">
+    <line x1="640" y1="846" x2="684" y2="846" stroke="#E2684A" stroke-width="2" marker-end="url(#arrowCoral)"/>
+    <text x="694" y="851" fill="#CFC6B6">Question, sent only after the visitor agrees</text>
+    <line x1="1010" y1="846" x2="1054" y2="846" stroke="#D8B26E" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <text x="1064" y="851" fill="#CFC6B6">The desk's record and quotes come back</text>
+  </g>
+  <line x1="64" y1="872" x2="1536" y2="872" stroke="rgba(216,178,110,0.25)"/>
+  <text x="64" y="893" font-family="Source Sans 3" font-size="16" fill="#A89E8E">The desks are unofficial. We built them from each museum's public record. They are not run by the museums.</text>
+  <text x="1536" y="893" text-anchor="end" font-family="Source Sans 3" font-size="16" fill="#A89E8E">Cloudflare Pages · plain HTML, CSS and JavaScript</text>
+</svg>
+
+<footer style="display:none">
+  <span>The desks are unofficial. We built them from each museum's public record. They are not run by the museums.</span>
+  <span>Cloudflare Pages · plain HTML, CSS and JavaScript</span>
+</footer>
+</body>
+</html>

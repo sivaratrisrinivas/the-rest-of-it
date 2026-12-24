@@ -1,10 +1,8 @@
 # The Rest of It
 
-Pick a painting that was sawn apart, and the museums' websites put it back together.
+A Hieronymus Bosch triptych from about 1500 was sawn apart and is now split across museums in Paris, New Haven, Washington and Rotterdam. The middle panel is lost. Each museum gets a small agent site, a "desk", built from its public record. The main site asks the desks, and only after the visitor agrees on a consent card for each one. Page code checks every claim before a piece is placed: the model suggests, the code decides.
 
-A Hieronymus Bosch triptych from about 1500 is now split between museums in Paris, New Haven, Washington and Rotterdam. The middle panel is lost. This project gives each museum's public record its own small agent site, a "desk". The main site asks the desks, and only after the visitor agrees on a consent card for each one. Page code checks every claim before a piece is placed: the model suggests, the code decides.
-
-The desks are unofficial. They are built from each museum's public record and are not run by the museums.
+The desks are unofficial. We built them from each museum's public record. They are not run by the museums.
 
 ## Live sites
 
@@ -14,7 +12,12 @@ The desks are unofficial. They are built from each museum's public record and ar
 - Washington desk: https://rest-of-it-washington.pages.dev
 - Rotterdam desk: https://rest-of-it-rotterdam.pages.dev
 
-No AI key? Use **Watch it without AI** on the main site.
+## Try it in two steps
+
+1. **No key:** open the main site and click **Watch without AI**. Say yes on the three consent cards. Paris, New Haven and Rotterdam slide into place, and the checks and the "Who says so?" table appear below.
+2. **With an AI key:** open **AI key & settings** at the bottom of the page, add your key (Otari is the default; any OpenAI-compatible router works), then click **Ask the other museums**. After that you can ask your own questions, such as "What was in the middle?" or "Do the museums agree?".
+
+Your key goes only to the AI provider you picked, straight from your browser.
 
 ## Run locally
 
@@ -25,11 +28,24 @@ node scripts/build.mjs --mode=local
 node scripts/serve.mjs
 ```
 
-Main site: http://localhost:8080; desks: http://127.0.0.1:8081 (Paris), :8082 (New Haven), :8083 (Washington), :8084 (Rotterdam).
+Main site: http://localhost:8080. Desks: http://127.0.0.1:8081 (Paris), :8082 (New Haven), :8083 (Washington), :8084 (Rotterdam).
+
+Tests (headless Chrome; uses `playwright-core`, path set by `PW_CORE`):
+
+```shell
+node --test --test-concurrency=1 tests/gate1.test.mjs tests/gate3.test.mjs tests/gate4.test.mjs tests/hostile-desk.test.mjs tests/bad-key.test.mjs
+```
+
+Run the files one at a time. In parallel they rebuild the same folders and collide. `tests/live-ai.test.mjs` calls a real model and needs a key in the environment.
+
+When you are done, rebuild for the live sites: `node scripts/build.mjs --mode=prod`.
 
 ## Docs
 
-Sources and fact checks: [docs/sources.md](docs/sources.md). Test results: [docs/test-results/](docs/test-results/).
+- Sources and fact checks: [docs/sources.md](docs/sources.md)
+- Test results, including the 20-run accuracy test: [docs/test-results/](docs/test-results/)
+- Submission drafts (Devpost text, video script, screenshots, architecture diagram, audit): [docs/submission/](docs/submission/)
+- Directory row for the starter's list: [docs/agentic_websites.md](docs/agentic_websites.md)
 
 ## Licence
 

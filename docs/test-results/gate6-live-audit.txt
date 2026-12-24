@@ -1,0 +1,49 @@
+# Gate 6 live audit log
+
+Checked: Thu 24 Dec 2026, 21:46 IST
+
+## curl -sI
+https://the-rest-of-it.pages.dev  HTTP/2 200   CSP: content-security-policy: default-src 'self'; script-src 'sel...
+https://rest-of-it-paris.pages.dev  HTTP/2 200   CSP: content-security-policy: default-src 'self'; script-src 'sel...
+https://rest-of-it-new-haven.pages.dev  HTTP/2 200   CSP: content-security-policy: default-src 'self'; script-src 'sel...
+https://rest-of-it-washington.pages.dev  HTTP/2 200   CSP: content-security-policy: default-src 'self'; script-src 'sel...
+https://rest-of-it-rotterdam.pages.dev  HTTP/2 200   CSP: content-security-policy: default-src 'self'; script-src 'sel...
+https://github.com/sivaratrisrinivas/the-rest-of-it  200  "visibility":"public"
+
+## conformance check_site.mjs (live, no key, DoH preload for this box DNS)
+the-rest-of-it: Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+rest-of-it-paris: Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+rest-of-it-new-haven: Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+rest-of-it-washington: Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+rest-of-it-rotterdam: Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+
+## check_partner.mjs (live)
+paris: OK: https://rest-of-it-paris.pages.dev/desk_paris can be called from https://the-rest-of-it.pages.dev.
+new-haven: OK: https://rest-of-it-new-haven.pages.dev/desk_new_haven can be called from https://the-rest-of-it.pages.dev.
+washington: OK: https://rest-of-it-washington.pages.dev/desk_washington can be called from https://the-rest-of-it.pages.dev.
+rotterdam: OK: https://rest-of-it-rotterdam.pages.dev/desk_rotterdam can be called from https://the-rest-of-it.pages.dev.
+
+## local tests (no-key suite, files run one at a time)
+ℹ tests 15
+ℹ pass 13
+ℹ fail 2
+✖ Gate 1.1 + 1.2: guide asks the Paris desk, consent card first, desk answers from get_piece, joiner places Paris (31465.307497ms)
+✖ Gate 1.3b: in the AI flow, a fake quote from joiner is refused and shown, and the real one stays placed (30385.152729ms)
+✖ failing tests:
+
+## runtime
+git diff -- sites/*/runtime/ bytes: 0
+runtime/LICENSE.txt present: 5/5
+
+## live browser flow (Watch without AI)
+desktop 1440x900: 3 consent cards, placed paris, new_haven, washington, rotterdam, calipers 92.9 cm / 93 cm visible, 0 console errors
+mobile 390x844: placed paris, new_haven, washington, rotterdam, horizontal overflow 0 px before and after
+Who says so rows:
+Paris | Paris and New Haven | Says so
+New Haven | Paris and New Haven | Says so
+Washington | Paris and New Haven | Says it may have been part of an altarpiece
+Rotterdam | Paris | Says it covered the outside of a triptych's wings
+Middle | Paris says lost, New Haven says missing | No museum has it
+
+## hostile desk (local only)
+The committed test is timing-sensitive (see gate6-local-tests.txt and the audit). A manual local run that waited until the assistant reported "connected" before clicking showed both refusals, placed = {}, window.__xss undefined. In that run the Q&A drawer displayed raw tool-result JSON.
