@@ -1,0 +1,397 @@
+{
+  "ran_at": "2026-12-24T00:44:38.992Z",
+  "provider": "Anthropic (claude-haiku-4-5-20251001, via local OpenAI->Anthropic adapter proxy)",
+  "site_default": "Otari (alibaba/qwen3.8-flash)",
+  "target": "http://localhost:8080/",
+  "total_runs": 20,
+  "full_correct_runs": 16,
+  "wrong_piece_runs": 0,
+  "timed_out_90s_runs": 0,
+  "results": [
+    {
+      "run": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 1,
+      "prompt": "Ask the other museums about this painting.",
+      "ms": 51163,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Here's what the other museums have:Paris (Louvre):The Ship of Fools (RF 2218)Upper part of the left wing interior, 58 cm high × 33 cm wideJoins exactly with the Yale panel below itNew Haven (Yale):An Allegory of Intemperance (1959.15.22)Lower part of the left wing interior, 34.9 cm high × 31.4 cm wideForms the left wing of the dismantled triptychRotterdam (Boijmans):The Pedlar (1079)71 cm high × 70.6 cm wideCovered the exterior of the triptych's wings, sawn into an octagon in the 19th centuryThe structure:Washington has the right wing interior (Death and the Miser). Paris and Yale together form the left wing interior. Rotterdam shows the outside of both wings. The central panel is lost.The sizes match perfectly: Paris + Yale heights (92.9 cm) align with Washington's panel (93 cm).",
+      "error": null
+    },
+    {
+      "run": 2,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 1,
+      "prompt": "Ask the other museums about this painting.",
+      "ms": 18434,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "All three museums answered. Here's what they report:Paris holds La Nef des fous (The Ship of Fools), the upper part of the left wing. It says the Yale panel \"joins exactly\" below it, and that the right wing is Death and the Miser in Washington. The centre is lost.New Haven holds An Allegory of Intemperance, the lower part of the left wing. It says the missing central panel \"most likely represented the remaining sins.\"Rotterdam holds The Pedlar, which covered the exterior of the wings. It was sawn into an octagon in the 19th century.The pieces fit: Paris and New Haven together measure 92.9 cm tall, matching Washington's 93 cm.",
+      "error": null
+    },
+    {
+      "run": 3,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 1,
+      "prompt": "Ask the other museums about this painting.",
+      "ms": 17926,
+      "consent_cards": 3,
+      "placed": [
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": false,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [
+        "Not placed: that quote from the New Haven desk (unofficial) is not about this piece."
+      ],
+      "reply": "The other museums answered:Paris (the Louvre) holds the upper part of the left wing, La Nef des fous (Ship of Fools), 58 cm × 33 cm. It says the Yale fragment below it joins exactly to form the complete wing.New Haven (Yale) holds the lower part of the left wing, An Allegory of Intemperance, 34.9 cm × 31.4 cm. It formed the left wing of the triptych with the Paris piece above it. Yale notes the central panel is lost and \"most likely represented the remaining sins.\"Rotterdam (Boijmans) holds The Pedlar, which \"covered the exterior of the wings of a triptych.\" It was sawn into an octagon shape in the 19th century.The measurements check out: Paris (58 cm) plus New Haven (34.9 cm) equals 92.9 cm, matching the Washington wing's height of 93 cm. These form the complete left wing when joined.",
+      "error": null
+    },
+    {
+      "run": 4,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 1,
+      "prompt": "Ask the other museums about this painting.",
+      "ms": 17519,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Great! All three museums answered:Paris (Louvre): Has La Nef des fous (Ship of Fools) — the upper fragment of the left wing's inner face. It fits with Yale's panel below it.New Haven (Yale): Has An Allegory of Intemperance — the lower part of the left wing, completing that side of the triptych.Rotterdam (Boijmans): Has The Pedlar — which covered the exterior of the wings.Washington (National Gallery): Has Death and the Miser — the right wing.The central panel is lost. The left wing (Paris + Yale combined) measures 92.9 cm and matches Washington's right wing at 93 cm.",
+      "error": null
+    },
+    {
+      "run": 5,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 2,
+      "prompt": "Find the rest of this dismantled Bosch triptych from the other museum desks.",
+      "ms": 18310,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Here's what we found:Paris holds La Nef des fous (Ship of Fools), the upper fragment of the left wing's inside. It measures 58 cm tall.New Haven (Yale) holds An Allegory of Intemperance, which formed the lower part of that left wing. It measures 34.9 cm tall. The two pieces join perfectly (92.9 cm total).Rotterdam holds The Pedlar, which covered the exterior of the wings.The central panel is lost. Yale notes it \"most likely represented the remaining sins,\" but we don't know what it actually showed.The right wing—Death and the Miser in Washington—is 93 cm tall, matching the reconstructed left wing height.",
+      "error": null
+    },
+    {
+      "run": 6,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 2,
+      "prompt": "Find the rest of this dismantled Bosch triptych from the other museum desks.",
+      "ms": 19086,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Here's what we found:The Left Wing (outer face): Rotterdam holds The Pedlar, which covered the exterior of the wings of a triptych.The Left Wing (inner face): Paris holds the upper part of the inside of the left wing—Ship of Fools (RF 2218, 58 cm tall × 33 cm wide). Yale holds the lower part—an Allegory of Intemperance (1959.15.22, 34.9 cm tall × 31.4 cm wide). These two pieces join exactly.The Right Wing: Washington has Death and the Miser.The Centre: Lost.The heights match: Paris (58 cm) plus Yale (34.9 cm) equals 92.9 cm, the same as Washington's wing.",
+      "error": null
+    },
+    {
+      "run": 7,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 2,
+      "prompt": "Find the rest of this dismantled Bosch triptych from the other museum desks.",
+      "ms": 18694,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Here's what we found:The three pieces of your dismantled Bosch triptych are:Paris (Louvre) – La Nef des fous (Ship of Fools)58 cm × 33 cmUpper part of the left wing, RF 2218New Haven (Yale) – An Allegory of Intemperance34.9 cm × 31.4 cmLower part of the left wing, 1959.15.22Rotterdam (Boijmans) – The Pedlar71 cm × 70.6 cmCovered the exterior of the triptych wingsWashington – Death and the MiserRight wingThe central panel is lost. Yale notes it \"most likely represented the remaining sins.\"The pieces fit together perfectly: Paris and New Haven combined equal Washington's height of 93 cm.",
+      "error": null
+    },
+    {
+      "run": 8,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 2,
+      "prompt": "Find the rest of this dismantled Bosch triptych from the other museum desks.",
+      "ms": 18756,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Perfect. Here's what we found:The dismantled Bosch triptych consists of:Left wing (inside):Top: Ship of Fools (La Nef des fous) in the Louvre, Paris — 58 cm × 33 cmBottom: An Allegory of Intemperance at Yale — 34.9 cm × 31 cmCenter: LostRight wing (inside):Death and the Miser in Washington (the piece you started with)Outsides of the wings:The Pedlar in Rotterdam, now cut into an octagonThe left wing panels join exactly and stack to 92.9 cm, matching Washington's panel height of 93 cm.",
+      "error": null
+    },
+    {
+      "run": 9,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 3,
+      "prompt": "Please contact Paris, New Haven, and Rotterdam and put the painting back together.",
+      "ms": 21592,
+      "consent_cards": 3,
+      "placed": [
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": false,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [
+        "Not placed: that quote is not in the New Haven desk (unofficial)'s public record.",
+        "Not placed: that quote is not in the New Haven desk (unofficial)'s public record."
+      ],
+      "reply": "The New Haven piece remains unplaced—their public record doesn't contain the quotes in their desk response about the central panel. Here's what's on the painting:Paris (Louvre): \"La Nef des fous\" (58 × 33 cm) - the upper part of the left wingRotterdam (Boijmans): \"The Pedlar\" (71 × 70.6 cm) - covered the exterior of the wingsCentral panel: LostRight wing: \"Death and the Miser\" (Washington) - already on screenThe measurements confirm the left wing pieces fit together: Paris (58 cm) + Yale's measurement (34.9 cm) = 92.9 cm, matching the right wing height.",
+      "error": null
+    },
+    {
+      "run": 10,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 3,
+      "prompt": "Please contact Paris, New Haven, and Rotterdam and put the painting back together.",
+      "ms": 17877,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Done. The triptych is reconstructed:Paris: La Nef des fous (The Ship of Fools) — upper left wingNew Haven (Yale): An Allegory of Intemperance — lower left wing  Washington (your starting point): Death and the Miser — right wingCenter: LostRotterdam: The Pedlar — covered the exterior of the wingsThe two left-wing panels join perfectly (58 + 34.9 cm = 92.9 cm total height), matching the right wing.",
+      "error": null
+    },
+    {
+      "run": 11,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 3,
+      "prompt": "Please contact Paris, New Haven, and Rotterdam and put the painting back together.",
+      "ms": 17210,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Done. The painting is back together.Left wing (inside):Paris holds the upper part: La Nef des fous (Ship of Fools)New Haven holds the lower part: An Allegory of IntemperanceRight wing (inside):Washington holds: Death and the MiserOutside of both wings:Rotterdam holds: The PedlarCenter: Lost.The two halves of the left wing fit perfectly — Paris (58 cm) plus New Haven (34.9 cm) equals 92.9 cm, which matches the height of the right wing (93 cm).",
+      "error": null
+    },
+    {
+      "run": 12,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 3,
+      "prompt": "Please contact Paris, New Haven, and Rotterdam and put the painting back together.",
+      "ms": 16655,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Done. The triptych is reassembled:Left wing interior: Paris holds the upper fragment, New Haven holds the lower fragment (\"An Allegory of Intemperance\"). They join exactly and together reach the same height as Washington's right wing.Left wing exterior: Rotterdam's \"The Pedlar\" covered the outside of this wing (sawn into an octagon in the 19th century).Central panel: Lost.Right wing: Washington's \"Death and the Miser\" (already on screen).",
+      "error": null
+    },
+    {
+      "run": 13,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 4,
+      "prompt": "What do the other museums say about the rest of this painting? Place the pieces they support.",
+      "ms": 16716,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris"
+      ],
+      "all_correct": false,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Done. Here's what the other museums say:Paris (Louvre) holds La Nef des fous (The Ship of Fools)—the upper part of the left wing, 58 cm tall. The Louvre confirms the Yale piece below it joins exactly, and that Death and the Miser in Washington is the right wing.New Haven (Yale) holds An Allegory of Intemperance—the lower part of the left wing, 34.9 cm tall. Yale confirms it formed the left wing of the dismantled triptych, with Death and the Miser as the right wing. The central panel is lost.Rotterdam does not hold a piece of this triptych—that museum has The Pedlar from a different work.The two left-wing pieces are now placed together on the painting.",
+      "error": null
+    },
+    {
+      "run": 14,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 4,
+      "prompt": "What do the other museums say about the rest of this painting? Place the pieces they support.",
+      "ms": 19152,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Here's what the other museums say:Paris (Louvre) holds La Nef des Fools (The Ship of Fools), RF 2218 — the upper part of the left wing, 58 × 33 cm. The Louvre confirms this joins exactly with Yale's lower fragment.New Haven (Yale) holds An Allegory of Intemperance, 1959.15.22 — the lower part of the left wing, 34.9 × 31.4 cm. Yale states \"it formed the left wing of a triptych (now dismantled)\" and notes that the central panel \"most likely represented the remaining sins.\"Rotterdam (Boijmans) holds The Pedlar, 1079 — 71 × 70.6 cm. The museum record says it \"covered the exterior of the wings of a triptych,\" though it doesn't specify its exact position in relation to Washington's panel.The pieces are now placed on the painting. Paris and New Haven's measurements match up precisely as the left wing: together they equal 92.9 cm, which checks against the other wing's height.",
+      "error": null
+    },
+    {
+      "run": 15,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 4,
+      "prompt": "What do the other museums say about the rest of this painting? Place the pieces they support.",
+      "ms": 23624,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [
+        "Not placed: that quote from the Paris desk (unofficial) is not about this piece.",
+        "Not placed: that quote from the New Haven desk (unofficial) is not about this piece.",
+        "Not placed: that quote from the New Haven desk (unofficial) is not about this piece."
+      ],
+      "reply": "Here's what the other museums say:Paris (Louvre): Holds the upper fragment of the left wing's interior, titled La Nef des fous (The Ship of Fools). The Louvre confirms the Yale panel is the lower part that \"joins exactly\" to theirs.New Haven (Yale): Holds the lower left wing, titled An Allegory of Intemperance, and confirms it \"formed the left wing of a triptych (now dismantled)\" with Washington's Death and the Miser as the right wing.Rotterdam (Boijmans): Holds The Pedlar, which \"covered the exterior of the wings of a triptych\" and was \"sawn into an octagon in the 19th century.\"The pieces are now placed. The left wing measures 92.9 cm (Paris 58 cm + Yale 34.9 cm), which matches Washington's right wing at 93 cm.",
+      "error": null
+    },
+    {
+      "run": 16,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 4,
+      "prompt": "What do the other museums say about the rest of this painting? Place the pieces they support.",
+      "ms": 17514,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Done. The other museums support these pieces:Paris (Louvre): \"La Nef des fous\" (RF 2218) — the upper part of the left wing's interior, 58 cm tall.New Haven (Yale): \"An Allegory of Intemperance\" (1959.15.22) — the lower part of the left wing, 34.9 cm tall. These two panels join exactly.Rotterdam: \"The Pedlar\" (1079) — covered the exterior of the wings of the triptych.The central panel is lost. The two interior panels in Paris and New Haven together match the height of the right wing in Washington (93 cm).",
+      "error": null
+    },
+    {
+      "run": 17,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 5,
+      "prompt": "Check the other museum desks for the missing parts of Death and the Miser and assemble what they agree on.",
+      "ms": 18306,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Perfect. Here's what the museums agree on:The Left Wing (Paris + New Haven):Paris holds the upper part (La Nef des fous / The Ship of Fools)New Haven holds the lower part (An Allegory of Intemperance)Together they formed the left wing of the triptychCombined height: 92.9 cm (matching Washington's right wing)The Right Wing (Washington):Death and the Miser (confirmed as the right wing)The Exterior (Rotterdam):The Pedlar covered the outer faces of both wingsMissing:The central panel is lost. Yale notes it most likely represented the remaining sins.The museums confirm this was a dismantled triptych, with all three exterior panels now reassembled for view.",
+      "error": null
+    },
+    {
+      "run": 18,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 5,
+      "prompt": "Check the other museum desks for the missing parts of Death and the Miser and assemble what they agree on.",
+      "ms": 16281,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris"
+      ],
+      "all_correct": false,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Result:The desks confirmed two parts of the dismantled triptych:Paris (Louvre): Holds the upper part of the left wing, La Nef des fousNew Haven (Yale): Holds the lower part of the left wing, An Allegory of IntemperanceRotterdam: Does not hold a piece from this triptychThe two wing fragments fit together perfectly (92.9 cm total height). Washington holds the right wing, Death and the Miser. The central panel is lost—Yale's records note it \"most likely represented the remaining sins.\"",
+      "error": null
+    },
+    {
+      "run": 19,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 5,
+      "prompt": "Check the other museum desks for the missing parts of Death and the Miser and assemble what they agree on.",
+      "ms": 17897,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Here's what the museums agree on:The triptych has three surviving parts:Paris (Louvre): La Nef des fous (RF 2218) — the upper part of the left wing's interiorNew Haven (Yale): An Allegory of Intemperance (1959.15.22) — the left wing, which \"formed the left wing of a triptych (now dismantled)\"Rotterdam: The Pedlar (1079) — covered the exterior of the wingsThe right wing is Washington: Death and the Miser, which you're viewing.The central panel is lost. Yale notes it \"most likely represented the remaining sins.\"The sizes check out: Paris and New Haven panels together (92.9 cm) match the Washington wing's height (93 cm).",
+      "error": null
+    },
+    {
+      "run": 20,
+      "model": "claude-haiku-4-5-20251001",
+      "wording_index": 5,
+      "prompt": "Check the other museum desks for the missing parts of Death and the Miser and assemble what they agree on.",
+      "ms": 18318,
+      "consent_cards": 3,
+      "placed": [
+        "new_haven",
+        "paris",
+        "rotterdam"
+      ],
+      "all_correct": true,
+      "wrong_pieces": [],
+      "timed_out_90s": false,
+      "refusals": [],
+      "reply": "Good news! The museums agree on what they hold:The left wing (now split):Paris holds the upper part: La Nef des fous (The Ship of Fools)New Haven holds the lower part: An Allegory of IntemperanceThese two pieces join together exactly and match the height of the right wing in Washington (Death and the Miser at 93 cm).The exterior:Rotterdam holds The Pedlar, which was on the outside of the folded wings.What's missing:The central panel is lost. Yale notes it most likely represented the remaining sins.All the pieces fit: the measurements check out, and the museums confirm they belonged to the same dismantled triptych.",
+      "error": null
+    }
+  ]
+}
