@@ -1,10 +1,14 @@
 # The Rest of It
 
-A Hieronymus Bosch triptych from about 1500 was sawn apart and is now split across museums in Paris, New Haven, Washington and Rotterdam. The middle panel is lost. Each museum gets a small agent site, a "desk", built from its public record. The main site asks the desks, and only after the visitor agrees on a consent card for each one. Page code checks every claim before a piece is placed: the model suggests, the code decides.
+Old paintings were cut up like a family photo split across four houses. Hieronymus Bosch's triptych from around 1500 now sits in four cities: Paris, New Haven, Washington, and Rotterdam. The middle panel is lost. Every museum already published its own clues, yet their pages cannot talk to each other.
 
-The desks are unofficial. We built them from each museum's public record. They are not run by the museums.
+The Rest of It puts all four public records back on one table in your browser. Five small static sites ask each other for the missing pieces, and nothing leaves your browser until you click yes on a consent card. The AI reads the messy notes and suggests where each piece goes. Plain code checks every quote word for word, checks the measurements, and decides what lands on screen.
 
-![The Rest of It — reunited Bosch triptych on the Conservation Table with brass height calipers and museum inventory slips](docs/submission/assets/03-reunited-triptych.png)
+The four city desks are unofficial. I built them from each museum's public record. They are not run by the museums.
+
+**Demo video (1:46):** [Watch on YouTube](https://youtu.be/ReJSLLO_JBs)
+
+![The Rest of It reunited Bosch triptych on the Conservation Table with brass height calipers and museum inventory slips](docs/submission/assets/03-reunited-triptych.png)
 
 ## Live sites
 
@@ -16,10 +20,10 @@ The desks are unofficial. We built them from each museum's public record. They a
 
 ## Try it in two steps
 
-1. **No key:** open the main site and click **Watch without AI**. Say yes on the three consent cards. Paris, New Haven and Rotterdam slide into place, and the checks and the "Who says so?" table appear below.
-2. **With an AI key:** open **AI key & settings** at the bottom of the page, add your key (Otari is the default; any OpenAI-compatible router works), then click **Ask the other museums**. After that you can ask your own questions, such as "What was in the middle?" or "Do the museums agree?".
+1. **No AI key:** open the main site and click **Watch without AI**. Say yes on the three consent cards. Paris, New Haven, and Rotterdam slide into place to scale, along with the height check, the 39 cm vs 34.9 cm conflict check, and the "Who says so?" table.
+2. **With an AI key:** open **AI key & settings** at the bottom of the page, add your key (Otari is the default; any OpenAI-compatible router works), and click **Ask the other museums**. Then ask your own questions, like "What was in the middle?" or "Do the museums agree?".
 
-Your key goes only to the AI provider you picked, straight from your browser.
+Your key goes straight from your browser to the AI provider you picked. There is no server and no database.
 
 ## How it works
 
@@ -34,25 +38,23 @@ node scripts/build.mjs --mode=local
 node scripts/serve.mjs
 ```
 
-Main site: http://localhost:8080. Desks: http://127.0.0.1:8081 (Paris), :8082 (New Haven), :8083 (Washington), :8084 (Rotterdam).
+Main site runs on `http://localhost:8080`. Desks run on `http://127.0.0.1:8081` (Paris), `:8082` (New Haven), `:8083` (Washington), and `:8084` (Rotterdam).
 
-Tests (headless Chrome; uses `playwright-core`, path set by `PW_CORE`):
+Run tests one file at a time with headless Chrome (`playwright-core`, path set via `PW_CORE`):
 
 ```shell
 node --test --test-concurrency=1 tests/gate1.test.mjs tests/gate3.test.mjs tests/gate4.test.mjs tests/hostile-desk.test.mjs tests/bad-key.test.mjs
 ```
 
-Run the files one at a time. In parallel they rebuild the same folders and collide. `tests/live-ai.test.mjs` calls a real model and needs a key in the environment.
-
-When you are done, rebuild for the live sites: `node scripts/build.mjs --mode=prod`.
+`tests/live-ai.test.mjs` calls a live model and needs an API key in the environment. When done locally, rebuild for production with `node scripts/build.mjs --mode=prod`.
 
 ## Docs
 
 - Sources and fact checks: [docs/sources.md](docs/sources.md)
-- Test results, including the 20-run accuracy test: [docs/test-results/](docs/test-results/)
-- Submission drafts (Devpost text, video script, screenshots, architecture diagram, audit): [docs/submission/](docs/submission/)
-- Directory row for the starter's list: [docs/agentic_websites.md](docs/agentic_websites.md)
+- Test results and 20-run accuracy suite: [docs/test-results/](docs/test-results/)
+- Submission package (Devpost draft, script, screenshots, architecture, audit): [docs/submission/](docs/submission/)
+- Directory row for Cognizant's starter list: [docs/agentic_websites.md](docs/agentic_websites.md)
 
-## Licence
+## License
 
-Our code is MIT ([LICENSE](LICENSE)). The browser runtime in each site's `runtime/` folder comes unchanged from the [agentic-web starter kit](https://github.com/cognizant-ai-labs/agentic-web) and keeps its own licence in `runtime/LICENSE.txt` (Apache-2.0). Image credits and rights are listed in [docs/sources.md](docs/sources.md).
+My code is MIT ([LICENSE](LICENSE)). The browser runtime in each site's `runtime/` folder is copied unchanged from Cognizant's [Open Agentic Web starter kit](https://github.com/cognizant-ai-labs/agentic-web) under Apache-2.0 (`runtime/LICENSE.txt`). Image credits and public-domain rights are listed in [docs/sources.md](docs/sources.md).
