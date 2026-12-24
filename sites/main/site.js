@@ -97,14 +97,13 @@ export class AssistantMount {
    */
   static quietSetupMessage() {
     const opening = document.querySelector("#ns-msgs .ns-msg.bot");
-    if (opening) opening.textContent = "Add your AI key in AI model settings to ask with the assistant.";
+    // Text strip: with no key, the chat opens empty; the settings toggle is right below.
+    if (opening) { opening.textContent = ""; opening.hidden = true; }
   }
 
   static greet() {
     const opening = document.querySelector("#ns-msgs .ns-msg.bot");
-    if (first) {
-      first.textContent = AssistantMount.GREETING;
-    }
+    if (opening) { opening.hidden = true; opening.textContent = ""; }
   }
 
   /**

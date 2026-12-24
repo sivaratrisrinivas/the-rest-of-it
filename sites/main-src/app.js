@@ -4,7 +4,13 @@ import { desks, ASK_ORDER } from "./config.js";
 import { getPicture, placePiece, runChecks, startAgain, recordConsent, onChange, onAttempt } from "./picture.js";
 
 const $ = (id) => document.getElementById(id);
-const status = (text) => { $("picture-status").textContent = text; };
+const INITIAL_STATUS = "Only the Washington panel is shown.";
+const status = (text) => {
+  $("picture-status").textContent = text;
+  // Text strip: the resting status repeats what the picture already shows; keep it for
+  // screen readers and show it only when it says something new.
+  $("picture-status").classList.toggle("quiet", text === INITIAL_STATUS);
+};
 
 function setLoading(text) {
   const el = $("loading-note");
@@ -21,6 +27,8 @@ function showRefusal(reason) {
   const li = document.createElement("li");
   li.textContent = reason;
   $("refusals").append(li);
+  const evidence = $("evidence");
+  if (evidence) evidence.hidden = false;
   updateStartAgain();
 }
 
@@ -61,6 +69,7 @@ function draw(picture) {
       slot.prepend(box);
     }
   }
+  refreshSlotLabels();
   const names = Object.keys(picture.placed);
   const cities = names.map((id) => CITY_NAMES[id] || id);
   status(names.length ? "Placed: " + cities.join(", ") + "." : "Only the Washington panel is shown.");
@@ -79,6 +88,14 @@ function updateStartAgain() {
     || $("refusals").children.length > 0
     || [...document.querySelectorAll(".slot-label")].some((l) => l.dataset.original && l.textContent !== l.dataset.original);
   button.hidden = !happened;
+}
+// Text strip: empty slots stay blank, like the reference layout. A label is shown only
+// when it says something new ("Not asked", "Could not reach desk").
+function refreshSlotLabels() {
+  for (const label of document.querySelectorAll(".slot-label")) {
+    const isDefault = !!label.dataset.original && label.textContent.trim() === label.dataset.original;
+    label.classList.remove("quiet");
+  }
 }
 onChange(draw);
 // Show every refusal, including ones caused by the assistant's place_piece calls.
@@ -156,14 +173,14 @@ export async function showChecks() {
   if (result.height_check) {
     const li = document.createElement("li");
     li.dataset.check = "height";
-    li.append(document.createTextNode("Height check: " + result.height_check.text));
+    li.append(document.createTextNode(result.height_check.text));
     appendSources(li, result.height_check.sources);
     list.append(li);
   }
   if (result.conflict_check) {
     const li = document.createElement("li");
     li.dataset.check = "conflict";
-    li.append(document.createTextNode("Conflict check: " + result.conflict_check.text));
+    li.append(document.createTextNode(result.conflict_check.text));
     appendSources(li, result.conflict_check.sources);
     list.append(li);
   }
@@ -175,6 +192,11 @@ export async function showChecks() {
     list.append(li);
   }
   if (Array.isArray(result.who_says_so)) renderWhoSaysSo(result.who_says_so);
+  // Text strip: the checks and "Who says so?" stay hidden until a desk piece is placed
+  // or a refusal is shown.
+  const evidence = $("evidence");
+  if (evidence) evidence.hidden = !(result.placed.length || $("refusals").children.length);
+  refreshSlotLabels();
 }
 
 // Our own consent card for the no-AI mode.

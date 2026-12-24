@@ -197,3 +197,16 @@ button:disabled { opacity: 0.55; cursor: progress; }
 #start-again { background: transparent; border: 0; padding: 9px 4px; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
 #start-again:hover { color: var(--fg); }
 #start-again[hidden] { display: none; }
+
+/* Text strip: gallery calm. Quiet = kept for screen readers, not shown. */
+.quiet { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.top { padding-top: 40px; }
+h1 { margin: 0 0 10px; }
+.quote { margin: 0 0 22px; font-size: 1rem; color: var(--quiet); }
+.quote span { font-size: 13px; }
+.page { padding-top: 32px; }
+.slot-label.quiet { display: none; }
+.credits { margin-top: 22px; }
+#evidence[hidden] { display: none; }
+.lower-grid:has(#evidence[hidden]) { grid-template-columns: minmax(0, 680px); justify-content: center; border-top: 0; padding-top: 8px; }
+.lower-grid { border-top-color: transparent; }

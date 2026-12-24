@@ -14,7 +14,6 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <p class="disclaimer" role="note">Unofficial. Built from the museum's public record. Not run by the museum.</p>
     <header class="desk-header">
-      <p class="eyebrow">The Rest of It · {{CITY}} desk</p>
       <h1 id="piece-title">{{TITLE}}</h1>
       <p class="meta">{{MUSEUM}} · {{NUMBER}}</p>
     </header>
@@ -25,14 +24,13 @@
           <figcaption id="piece-credit"></figcaption>
         </figure>
         <dl class="facts" id="piece-facts"></dl>
-        <h2>What this museum's public text says</h2>
+        <h2 class="visually-hidden">What this museum's public text says</h2>
         <ul class="claims" id="claims"></ul>
-        <p class="source-line">Source: <a id="museum-link" href="{{MUSEUM_PAGE}}" rel="noopener">the museum's collection record</a>. Machine-readable copy: <a href="piece.json">piece.json</a>.</p>
+        <p class="source-line">Source: <a id="museum-link" href="{{MUSEUM_PAGE}}" rel="noopener">the museum's collection record</a>.</p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask the {{CITY}} desk</h2>
-        <p class="assistant-note">This desk answers only from the museum's public record, and says so when the record is silent. Your messages go only to the AI provider you choose in AI model settings.</p>
+        <h2 id="assistant-heading" class="visually-hidden">Ask the {{CITY}} desk</h2>
         <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>

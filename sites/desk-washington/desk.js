@@ -20,8 +20,7 @@ if (!data.piece.show_image) {
 $("piece-credit").textContent = "Image: " + data.piece.image_credit + " (" + data.piece.image_rights + ")";
 
 const facts = [
-  ["Museum number", data.piece.museum_number],
-  ["Height x width", data.piece.height_cm + " x " + data.piece.width_cm + " cm"],
+  ["Size", data.piece.height_cm + " x " + data.piece.width_cm + " cm"],
 ];
 for (const [label, value] of facts) {
   const dt = document.createElement("dt");
@@ -38,10 +37,12 @@ for (const claim of data.claims) {
   const quote = document.createElement("blockquote");
   quote.lang = claim.language;
   quote.textContent = "“" + claim.quote + "”";
+  // Text strip: the quote itself links to its source, so no repeated "Source" lines.
   const link = document.createElement("a");
   link.href = claim.source;
   link.rel = "noopener";
-  link.textContent = "Source";
-  li.append(says, quote, link);
+  link.className = "quote-link";
+  link.append(quote);
+  li.append(says, link);
   $("claims").append(li);
 }

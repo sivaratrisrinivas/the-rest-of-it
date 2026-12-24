@@ -86,3 +86,16 @@ body > dialog button { margin-right: 8px; }
 .assistant-settings > summary { color: var(--quiet); font-size: 14px; }
 .assistant-settings[open] > summary { color: var(--fg); }
 #assistant-status.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Text strip: no chat title bar; the chat box stands alone. */
+#agent-app [data-ns-slot="header"] { display: none !important; }
+#agent-app .ns-msg.bot[hidden] { display: none !important; }
+#agent-app input#ns-input { background: #2a2622 !important; color: #F0EADE !important; }
+
+/* Text strip: the resting chat box is compact; it grows once messages or a consent card arrive. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 340px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { min-height: 0; }
+#agent-app.ns-composed-app [data-ns-slot="chat"]:not(:has(.ns-msg:not([hidden]), .ns-consent, .ns-turn-status:not([hidden]))) { height: 150px; }
+@media (max-width: 900px) {
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 320px; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"]:not(:has(.ns-msg:not([hidden]), .ns-consent, .ns-turn-status:not([hidden]))) { height: 150px; }
+}

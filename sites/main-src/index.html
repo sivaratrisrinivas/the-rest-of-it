@@ -13,12 +13,11 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="top">
-      <p class="eyebrow">The Rest of It</p>
-      <h1>This panel is missing the rest of its painting.</h1>
+      <h1>This painting is in four cities.</h1>
       <p class="quote">“we are left with many unanswered questions” <span>· National Gallery of Art audio guide, <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">Death and the Miser</a></span></p>
       <div class="actions">
         <button type="button" id="ask-desks">Ask the other museums</button>
-        <button type="button" id="watch-no-ai" class="link-button">Watch it without AI</button>
+        <button type="button" id="watch-no-ai" class="link-button">Watch without AI</button>
         <button type="button" id="start-again" class="link-button" hidden>Start again</button>
       </div>
       <p id="no-ai-label" class="no-ai" hidden>No AI in this mode. Code is placing the pieces. Add a key to ask your own questions.</p>
@@ -32,11 +31,11 @@
           <div class="wing-column left-wing-column">
             <div class="left-wing-stack">
               <div class="slot slot-paris" data-slot="paris">
-                <span class="slot-label" data-original="Paris · top of the left wing">Paris · top of the left wing</span>
+                <span class="slot-label" data-original="Paris">Paris</span>
               </div>
               <div class="saw-cut" aria-hidden="true"></div>
               <div class="slot slot-new-haven" data-slot="new_haven">
-                <span class="slot-label" data-original="New Haven · bottom of the left wing">New Haven · bottom of the left wing</span>
+                <span class="slot-label" data-original="New Haven">New Haven</span>
               </div>
             </div>
             <div class="panel-caption">
@@ -74,7 +73,7 @@
                 <svg class="octagon-outline" viewBox="0 0 100 100" aria-hidden="true">
                   <polygon points="30,1.5 70,1.5 98.5,30 98.5,70 70,98.5 30,98.5 1.5,70 1.5,30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
                 </svg>
-                <span class="slot-label" data-original="Rotterdam · outside of the wings">Rotterdam · outside of the wings</span>
+                <span class="slot-label" data-original="Rotterdam">Rotterdam</span>
               </div>
             </div>
             <div class="panel-caption cap-center">
@@ -85,14 +84,14 @@
           </div>
         </div>
         <p class="credits">Hieronymus Bosch, about 1500. Panels to scale. Images: <a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">National Gallery of Art</a>; <a href="https://artgallery.yale.edu/collections/objects/43515" rel="noopener">Yale University Art Gallery</a>; Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_011.jpg" rel="noopener">Louvre</a> and <a href="https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_112.jpg" rel="noopener">Rotterdam</a> panels).</p>
-        <p id="picture-status" role="status" aria-live="polite">Only the Washington panel is shown.</p>
+        <p id="picture-status" class="quiet" role="status" aria-live="polite">Only the Washington panel is shown.</p>
         <ul id="refusals" class="refusals" aria-live="polite"></ul>
       </section>
 
       <div class="lower-grid">
-        <div class="evidence-column">
+        <div class="evidence-column" id="evidence" hidden>
           <section class="checks" aria-labelledby="checks-heading">
-            <h2 id="checks-heading">Checks</h2>
+            <h2 id="checks-heading" class="visually-hidden">Checks</h2>
             <ul id="checks-list"><li>The height and conflict checks run once Paris and New Haven are placed.</li></ul>
           </section>
 
@@ -112,8 +111,7 @@
         </div>
 
         <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-          <h2 id="assistant-heading">Ask The Rest of It</h2>
-          <p class="assistant-note">The guide asks each museum desk only after you agree on its card. Your messages go only to the AI provider you choose in AI model settings.</p>
+          <h2 id="assistant-heading" class="visually-hidden">Ask The Rest of It</h2>
           <p id="assistant-status" role="status" aria-live="polite">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>

@@ -69,3 +69,16 @@ figcaption, .source-line { color: var(--quiet); font-size: 14px; margin-top: 8px
 blockquote { margin: 4px 0; color: var(--quiet); font-style: italic; font-family: "Newsreader", Georgia, serif; }
 @media (max-width: 760px) { .desk-layout { grid-template-columns: 1fr; padding: 16px; } .desk-header { padding: 20px 16px 8px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Text strip: gallery calm. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.disclaimer { padding: 8px 20px; font-size: 13px; }
+.desk-header { padding-top: 32px; }
+h1 { margin-top: 0; }
+.claims { margin-top: 20px; }
+.claims li { margin-bottom: 10px; }
+
+/* Text strip: quote links to its source, quietly. */
+.quote-link { display: inline-block; text-decoration: none; }
+.quote-link blockquote { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.quote-link:hover blockquote { color: var(--fg); text-decoration-color: var(--quiet); }
