@@ -4,6 +4,8 @@ A Hieronymus Bosch triptych from about 1500 was sawn apart and is now split acro
 
 The desks are unofficial. We built them from each museum's public record. They are not run by the museums.
 
+![The Rest of It — reunited Bosch triptych on the Conservation Table with brass height calipers and museum inventory slips](docs/submission/assets/03-reunited-triptych.png)
+
 ## Live sites
 
 - Main site: https://the-rest-of-it.pages.dev
@@ -18,6 +20,10 @@ The desks are unofficial. We built them from each museum's public record. They a
 2. **With an AI key:** open **AI key & settings** at the bottom of the page, add your key (Otari is the default; any OpenAI-compatible router works), then click **Ask the other museums**. After that you can ask your own questions, such as "What was in the middle?" or "Do the museums agree?".
 
 Your key goes only to the AI provider you picked, straight from your browser.
+
+## How it works
+
+![Architecture diagram: visitor browser, main site with guide/joiner and consent gate, four independent city desks, and direct BYOK AI provider](docs/submission/assets/06-architecture.png)
 
 ## Run locally
 
