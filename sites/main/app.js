@@ -34,6 +34,20 @@ function showRefusal(reason) {
 
 const animatedSlots = new Set();
 
+// Tactile pass: each placed piece gets its archival inventory slip.
+function updateSlip(id, placed, arrived) {
+  const slip = document.querySelector('.inv-slip[data-slip="' + id + '"]');
+  if (!slip) return;
+  const wasHidden = slip.hidden;
+  slip.hidden = !placed;
+  if (placed && wasHidden && arrived) {
+    slip.classList.remove("slip-arrive");
+    void slip.offsetWidth;
+    slip.classList.add("slip-arrive");
+  }
+  if (!placed) slip.classList.remove("slip-arrive");
+}
+
 function draw(picture) {
   for (const slot of document.querySelectorAll(".slot")) {
     const id = slot.dataset.slot;
@@ -43,6 +57,7 @@ function draw(picture) {
     slot.classList.toggle("placed", !!placed);
     slot.classList.toggle("outline-fallback", !!(placed && (!placed.image || !placed.show_image)));
     slot.querySelectorAll("img, .placed-fallback").forEach((n) => n.remove());
+    updateSlip(id, !!placed, !wasPlaced);
     if (!placed) {
       slot.classList.remove("just-placed");
       animatedSlots.delete(id);
@@ -68,6 +83,15 @@ function draw(picture) {
       box.append(link);
       slot.prepend(box);
     }
+  }
+  // Left wing settles as one framed panel when either half arrives.
+  const leftWing = document.querySelector(".framed-wing");
+  if (leftWing) {
+    const halfNew = ["paris", "new_haven"].some((id) => {
+      const s = document.querySelector('.slot[data-slot="' + id + '"]');
+      return s && s.classList.contains("just-placed");
+    });
+    leftWing.classList.toggle("just-placed", halfNew);
   }
   refreshSlotLabels();
   const names = Object.keys(picture.placed);

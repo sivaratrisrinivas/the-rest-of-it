@@ -210,3 +210,151 @@ h1 { margin: 0 0 10px; }
 #evidence[hidden] { display: none; }
 .lower-grid:has(#evidence[hidden]) { grid-template-columns: minmax(0, 680px); justify-content: center; border-top: 0; padding-top: 8px; }
 .lower-grid { border-top-color: transparent; }
+
+/* Tactile pass: physical print translated to the screen. */
+.wall-grain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.045; z-index: 0; }
+.skip-link, .top, .page { position: relative; z-index: 1; }
+
+/* 1. Thin oak/walnut frames around placed panels. Shadows sit outside, so panels stay to scale. */
+.framed-wing,
+.slot-washington.placed {
+  box-shadow:
+    0 0 0 1px rgba(196, 164, 116, 0.30),
+    0 0 0 4px #3a291b,
+    0 0 0 5px #120d09,
+    inset 0 0 0 1px rgba(196, 164, 116, 0.18),
+    0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.slot-washington.placed { border-color: transparent; }
+/* Left wing: Paris and New Haven are one sawn wing, framed as one panel; the saw cut stays between them. */
+.framed-wing .slot { border-color: rgba(168, 158, 142, 0.55); }
+.framed-wing .slot.placed { border-color: transparent; }
+.framed-wing .slot-paris { border-bottom: 0; }
+.framed-wing .slot-new-haven { border-top: 0; }
+.framed-wing .saw-cut { background: #120d09; border-top: 1px solid rgba(196, 164, 116, 0.22); }
+.framed-wing:has(.slot.placed) .slot:not(.placed) { background: rgba(255, 255, 255, 0.02); }
+/* Rotterdam octagon: a drop shadow follows the cut outline instead of a rectangular frame. */
+.slot-rotterdam.placed:not(.outline-fallback) { filter: drop-shadow(0 1px 0 rgba(196, 164, 116, 0.35)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6)); }
+
+/* Hinge seams: 2px dark vertical line with a faint lit edge, in the gaps beside the wings. */
+.middle-column::before,
+.middle-column::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  height: calc(var(--wing-h) - 12px);
+  width: 2px;
+  background: #090705;
+  box-shadow: 1px 0 0 rgba(214, 184, 132, 0.30), -1px 0 0 rgba(214, 184, 132, 0.08);
+  pointer-events: none;
+}
+.middle-column { position: relative; }
+.middle-column::before { left: -8px; }
+.middle-column::after { right: -8px; }
+@media (max-width: 900px) { .middle-column::before { left: -6px; } .middle-column::after { right: -6px; } }
+@media (max-width: 600px) { .middle-column::before { left: -4px; } .middle-column::after { right: -4px; } }
+
+/* Empty-slot city names read clearly on the textured wall. */
+.slot-label { color: #D8CDBB; background: rgba(24, 22, 20, 0.72); }
+
+/* 2. Archival inventory slips. */
+.slip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  min-height: 26px;
+  margin-top: 14px;
+}
+.inv-slip {
+  display: inline-block;
+  background: #EFE7D5;
+  color: #2B241C;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  padding: 5px 8px 4px;
+  white-space: nowrap;
+  border: 1px solid #d8ccb2;
+  box-shadow: 0 1px 0 #cfc2a6, 0 3px 8px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--tilt, 0deg));
+}
+.inv-slip[hidden] { display: none; }
+.slip-washington { --tilt: -1.2deg; }
+.slip-paris { --tilt: 0.7deg; }
+.slip-new-haven { --tilt: -0.7deg; }
+.slip-rotterdam { --tilt: 1.1deg; }
+.slip-row + .panel-caption { margin-top: 8px; }
+@media (max-width: 600px) {
+  .slip-row { margin-top: 12px; min-height: 0; gap: 5px; }
+  .inv-slip { font-size: 9.5px; padding: 4px 5px 3px; letter-spacing: 0; }
+  .left-wing-column .slip-row { flex-direction: column; align-items: center; }
+}
+
+/* 3. Lost middle: recessed empty gilt frame, wall showing through the opening. */
+.slot-middle {
+  border: 9px solid #6e5429;
+  background: transparent;
+  outline: 1px solid #1a130b;
+  outline-offset: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 190, 120, 0.55),
+    inset 0 0 0 3px #4a3719,
+    inset 0 3px 10px 3px rgba(0, 0, 0, 0.75),
+    inset 0 0 26px 8px rgba(0, 0, 0, 0.55),
+    0 10px 26px rgba(0, 0, 0, 0.45);
+  padding: 18px;
+}
+.slot-middle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(20, 14, 8, 0.7);
+  box-shadow: inset 0 0 0 5px rgba(120, 92, 44, 0.0);
+  pointer-events: none;
+}
+.middle-copy {
+  background: #EFE7D5;
+  color: #2B241C;
+  padding: 12px 14px 11px;
+  max-width: 100%;
+  border: 1px solid #d8ccb2;
+  box-shadow: 0 1px 0 #cfc2a6, 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.5deg);
+}
+.middle-q { color: #8a4a2c; font-size: clamp(2.6rem, 4.6vw, 4.2rem); margin-bottom: 6px; }
+.middle-title { color: #2B241C; font-size: 1.2rem; }
+.middle-note { color: #5a4d3d; }
+@media (max-width: 600px) {
+  .slot-middle { border-width: 6px; padding: 8px 4px; }
+  .middle-copy { padding: 7px 5px 6px; }
+  .middle-q { font-size: 1.9rem; margin-bottom: 3px; }
+  .middle-title { font-size: 0.85rem; }
+  .middle-note { font-size: 10px; line-height: 1.3; }
+}
+
+/* 4. Physical settle: the panel drops onto the wall and lies flat; its slip follows 120 ms later. */
+@keyframes panel-settle {
+  from { opacity: 0; transform: translateY(-6px) rotate(-0.8deg) scale(1.01); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes slip-settle {
+  from { opacity: 0; transform: translateY(-5px) rotate(calc(var(--tilt, 0deg) - 1.5deg)); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); }
+}
+.slot.just-placed img { animation: none; }
+.slot.just-placed { animation: panel-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.framed-wing.just-placed .slot.just-placed { animation: none; }
+.framed-wing.just-placed { animation: panel-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.inv-slip.slip-arrive { animation: slip-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Narrow wing columns: slips may wrap onto two lines instead of spilling past the page edge. */
+.inv-slip { max-width: 100%; }
+@media (max-width: 600px) {
+  .inv-slip { white-space: normal; text-align: center; font-size: 9px; padding: 3px 4px; }
+  .right-wing-column .slip-row, .left-wing-column .slip-row { margin-left: -4px; margin-right: -4px; }
+}

@@ -11,6 +11,13 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <svg class="wall-grain" aria-hidden="true" focusable="false" width="100%" height="100%">
+      <filter id="wall-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#wall-grain)"/>
+    </svg>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="top">
       <h1>This painting is in four cities.</h1>
@@ -29,7 +36,7 @@
         <h2 id="picture-heading" class="visually-hidden">The painting</h2>
         <div class="triptych-stage" id="stage">
           <div class="wing-column left-wing-column">
-            <div class="left-wing-stack">
+            <div class="left-wing-stack framed-wing">
               <div class="slot slot-paris" data-slot="paris">
                 <span class="slot-label" data-original="Paris">Paris</span>
               </div>
@@ -37,6 +44,10 @@
               <div class="slot slot-new-haven" data-slot="new_haven">
                 <span class="slot-label" data-original="New Haven">New Haven</span>
               </div>
+            </div>
+            <div class="slip-row">
+              <span class="inv-slip slip-paris" data-slip="paris" hidden>RF 2218 · Paris</span>
+              <span class="inv-slip slip-new-haven" data-slip="new_haven" hidden>1959.15.22 · New Haven</span>
             </div>
             <div class="panel-caption">
               <p class="cap-city">Paris + New Haven</p>
@@ -60,6 +71,7 @@
             <div class="slot slot-washington placed" data-slot="washington">
               <img id="img-washington" alt="Death and the Miser, National Gallery of Art, Washington">
             </div>
+            <div class="slip-row"><span class="inv-slip slip-washington" data-slip="washington">Inv. 1952.5.33 · Washington</span></div>
             <div class="panel-caption">
               <p class="cap-city">Washington</p>
               <p class="cap-museum"><a href="https://www.nga.gov/artworks/41645-death-and-miser" rel="noopener">National Gallery of Art</a></p>
@@ -76,6 +88,7 @@
                 <span class="slot-label" data-original="Rotterdam">Rotterdam</span>
               </div>
             </div>
+            <div class="slip-row"><span class="inv-slip slip-rotterdam" data-slip="rotterdam" hidden>Inv. 1079 (OK) · Rotterdam</span></div>
             <div class="panel-caption cap-center">
               <p class="cap-city">Rotterdam</p>
               <p class="cap-museum"><a href="https://www.boijmans.nl/en/collection/artworks/1556/the-pedlar" rel="noopener">Museum Boijmans Van Beuningen</a> · <a href="https://www.europeana.eu/en/item/2063630/NE_280_003" rel="noopener">Europeana</a></p>
